@@ -233,7 +233,7 @@ dl.dados dt { color: var(--text-muted); font-size: 13px; padding-right: 0; }
 dl.dados dd { white-space: pre-line; }
 @media (max-width: 640px) { dl.dados { grid-template-columns: 1fr; } dl.dados dt { border: 0; padding-bottom: 0; } dl.dados dd { padding-top: 2px; } }
 .foto-det { display: block; padding: 16px 20px; }
-.foto-det img { max-width: 100%; max-height: 380px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.foto-det img { max-width: 100%; max-height: 300px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
 .hist { list-style: none; padding: 8px 20px 16px; }
 .hist li { position: relative; padding: 10px 0 10px 22px; border-left: 2px solid var(--border); margin-left: 6px; }
 .hist li::before { content: ""; position: absolute; left: -7px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
@@ -296,6 +296,78 @@ table.adm tr.inativo td { opacity: .55; }
 .cat-adm .grade4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
 .etapas-adm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 4px; margin-bottom: 16px; }
 .etapas-adm > span { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-right: 6px; }
+
+/* ═══════════ identidade SPFAO: menu escuro, cabeçalho de destaque, ícones sólidos ═══════════ */
+:root { --navy-900: #0F1923; --navy-800: #142131; --navy-700: #1A2D3F; --nav-txt: #C3CCD8; --nav-muted: #8693A3; }
+.sidebar { background: var(--navy-900); border-right: 0; }
+.sidebar .brand { color: #fff; padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.sidebar .brand small { color: var(--nav-muted); }
+.brand-mark { box-shadow: 0 4px 12px rgba(200,16,46,.35); }
+.nav-sec { color: var(--nav-muted); padding-top: 20px; }
+.nav a { color: var(--nav-txt); }
+.nav a:hover { background: var(--navy-700); color: #fff; }
+.nav a.ativo { background: linear-gradient(90deg, rgba(200,16,46,.28), rgba(200,16,46,.08)); color: #fff; }
+.nav a.ativo svg.i { color: #FF5A6E; }
+.nav a.ativo::before { left: -12px; background: var(--primary); width: 4px; }
+.nav .qtd { box-shadow: 0 0 0 2px var(--navy-900); }
+.perfil { border-top: 1px solid rgba(255,255,255,.06); background: var(--navy-800); }
+.perfil-txt b { color: #fff; } .perfil-txt small { color: var(--nav-muted); }
+.perfil .avatar { background: var(--primary); }
+.perfil .btn-icone { color: var(--nav-muted); } .perfil .btn-icone:hover { background: var(--navy-700); color: #fff; }
+.sidebar :focus-visible { outline-color: #FF5A6E; }
+@media (max-width: 1023px) {
+  .topbar { background: var(--navy-900); border-bottom: 0; color: #fff; }
+  .topbar .brand { color: #fff; }
+  .topbar .btn-icone { color: #fff; } .topbar .btn-icone:hover { background: var(--navy-700); }
+}
+
+/* cabeçalho de destaque */
+.hero { position: relative; overflow: hidden; border-radius: 16px; padding: 32px 36px; margin-bottom: 24px; color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--navy-900) 100%); display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -260px; background: radial-gradient(circle, rgba(200,16,46,.45) 0%, transparent 65%); }
+.hero::after { content: ""; position: absolute; width: 360px; height: 360px; left: -120px; bottom: -220px; background: radial-gradient(circle, rgba(200,16,46,.22) 0%, transparent 65%); }
+.hero > * { position: relative; z-index: 1; }
+.hero .olho { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #FFB3BD; margin-bottom: 8px; }
+.hero h1 { font-size: 30px; line-height: 36px; color: #fff; }
+.hero p { color: #C9D2E0; margin-top: 6px; font-size: 15px; }
+.hero .busca { width: min(380px, 100%); }
+.hero .busca .ent { border: 0; min-height: 48px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.hero .busca .i { top: 15px; }
+.hero .migalha { margin-bottom: 10px; color: #A9B4C4; }
+.hero .migalha a { color: #E6EBF2; }
+.hero .migalha a:hover { color: #fff; }
+.hero .btn.sec { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #fff; }
+.hero .btn.sec:hover { background: rgba(255,255,255,.16); }
+.hero .tag { font-size: 13px; padding: 4px 12px; }
+.hero .hero-ico { width: 56px; height: 56px; border-radius: 14px; background: var(--primary); display: grid; place-items: center; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(200,16,46,.4); }
+.hero .hero-ico svg.i { width: 28px; height: 28px; }
+@media (max-width: 640px) { .hero { padding: 24px 20px; border-radius: 14px; } .hero h1 { font-size: 24px; line-height: 30px; } }
+
+/* cards do catálogo com ícone sólido (como no GLPI) */
+.servico { border-color: var(--border); padding: 22px; }
+.servico::after { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--primary); opacity: 0; transition: opacity var(--t); }
+.servico:hover::after, .servico:focus-visible::after { opacity: 1; }
+.servico .ico { background: var(--primary); color: #fff; box-shadow: 0 6px 14px rgba(200,16,46,.28); }
+.servico h2 { color: var(--accent); }
+.servico .chip { background: var(--accent-soft); }
+
+/* cabeçalho das demais telas */
+.cab h1 { color: var(--accent); }
+.cab .sub { font-size: 14px; }
+
+/* indicadores */
+.kpi { display: flex; align-items: center; gap: 14px; padding: 18px; border-left: 4px solid var(--accent); }
+.kpi .k-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent); }
+.kpi.k-ag { border-left-color: var(--warning); } .kpi.k-ag .k-ico { background: var(--warning-bg); color: var(--warning); }
+.kpi.k-ma { border-left-color: var(--primary); } .kpi.k-ma .k-ico { background: var(--primary-tint); color: var(--primary); }
+.kpi.k-ex { border-left-color: var(--info); } .kpi.k-ex .k-ico { background: var(--info-bg); color: var(--info); }
+.kpi.k-te { border-left-color: var(--accent); }
+
+/* tabela de chamados */
+.linha-cab { background: var(--accent); color: #DDE3EC; }
+.linha .prot { color: var(--accent); }
+.card-cab { background: #FAFBFC; border-radius: var(--radius) var(--radius) 0 0; }
+.card-cab h2 { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -603,10 +675,10 @@ async function telaCatalogo(catId, subId) {
   const m = $("#principal");
   // Nível 2: tipos da categoria
   if (cat) {
-    m.innerHTML = `
-      <nav class="migalha" aria-label="Caminho"><a href="#/novo">Abrir chamado</a>${ic("seta")}<span>${esc(cat.nome)}</span></nav>
-      <div class="cab"><div><h1>${esc(cat.nome)}</h1><p class="sub">Escolha o tipo de serviço.</p></div>
-        <a class="btn sec" href="#/novo">${ic("voltar")} Voltar ao catálogo</a></div>
+    m.innerHTML = hero({
+        migalha: `<nav class="migalha" aria-label="Caminho"><a href="#/novo">Abrir chamado</a>${ic("seta")}<span>${esc(cat.nome)}</span></nav>`,
+        icone: iconeCategoria(cat.nome), titulo: esc(cat.nome), sub: "Escolha o tipo de serviço.",
+        direita: `<a class="btn sec" href="#/novo">${ic("voltar")} Voltar ao catálogo</a>` }) + `
       <div class="catalogo">${cat.subcategorias.map(s => cardServico({
         href: `#/novo/${cat.id}/${encodeURIComponent(s.id)}`, icone: iconeTipo(s.nome, cat.nome), titulo: s.nome,
         texto: s.precisa_gerencia ? "Inclui aprovação da gerência." : "",
@@ -616,13 +688,11 @@ async function telaCatalogo(catId, subId) {
 
   // Nível 1: catálogo
   const primeiroNome = (EU.nome || "").split(" ")[0];
-  m.innerHTML = `
-    <div class="cab">
-      <div><h1>${primeiroNome ? `Olá, ${esc(primeiroNome)}. ` : ""}Do que você precisa?</h1>
-        <p class="sub">Escolha o serviço para abrir um chamado.</p></div>
-      <label class="busca"><span class="sr">Pesquisar serviços</span>${ic("busca")}
-        <input class="ent" type="search" id="qServ" placeholder="Pesquisar serviços…" autocomplete="off"></label>
-    </div>
+  m.innerHTML = hero({
+      olho: "Central de serviços", titulo: `${primeiroNome ? `Olá, ${esc(primeiroNome)}! ` : ""}Do que você precisa?`,
+      sub: "Escolha um serviço abaixo para abrir o seu chamado.",
+      direita: `<label class="busca"><span class="sr">Pesquisar serviços</span>${ic("busca")}
+        <input class="ent" type="search" id="qServ" placeholder="Pesquisar serviços…" autocomplete="off"></label>` }) + `
     <div class="catalogo" id="gradeServ"></div>
     <div id="semServ" hidden class="card vazio"><span class="ico">${ic("busca")}</span><b>Nenhum serviço encontrado</b>Tente outra palavra, como "cadeira" ou "elétrica".</div>`;
 
@@ -648,6 +718,12 @@ async function telaCatalogo(catId, subId) {
   };
   $("#qServ").oninput = ev => desenhar(ev.target.value);
   desenhar("");
+}
+
+function hero({ olho, titulo, sub, direita = "", icone = "", migalha = "" }) {
+  return `<section class="hero">
+    <div>${migalha}${icone ? `<span class="hero-ico">${ic(icone)}</span>` : ""}${olho ? `<span class="olho">${olho}</span>` : ""}
+      <h1>${titulo}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${direita}</section>`;
 }
 
 function cardServico({ href, icone, titulo, texto, ex, fluxo }) {
@@ -792,11 +868,11 @@ async function telaLista(escopo) {
     if (escopo === "painel") {
       const conta = f => itens.filter(f).length;
       $("#kpis").innerHTML = [
-        ["Aguardando aprovação", conta(c => ["Aguardando SST", "Aguardando Gestor", "Aguardando Gerência"].includes(c.status))],
-        ["Aguardando Manutenção", conta(c => c.status === "Aguardando Manutenção")],
-        ["Em execução", conta(c => c.status === "Em execução")],
-        ["Com terceiro", conta(c => c.terceiro && c.status === "Em execução")],
-      ].map(([t, n]) => `<div class="card kpi"><small>${t}</small><b>${n}</b></div>`).join("");
+        ["Aguardando aprovação", conta(c => ["Aguardando SST", "Aguardando Gestor", "Aguardando Gerência"].includes(c.status)), "k-ag", "inbox"],
+        ["Aguardando Manutenção", conta(c => c.status === "Aguardando Manutenção"), "k-ma", "chave"],
+        ["Em execução", conta(c => c.status === "Em execução"), "k-ex", "painel"],
+        ["Com terceiro", conta(c => c.terceiro && c.status === "Em execução"), "k-te", "usuarios"],
+      ].map(([t, n, cls, i]) => `<div class="card kpi ${cls}"><span class="k-ico">${ic(i)}</span><span><small>${t}</small><b>${n}</b></span></div>`).join("");
     }
     if (!vis.length) {
       const msg = {
@@ -861,9 +937,9 @@ async function telaDetalhe(id, abrirAvaliacao) {
   ].filter(([k, v]) => k && v);
 
   $("#principal").innerHTML = `
-    <nav class="migalha" aria-label="Caminho"><a href="javascript:history.back()">${ic("voltar")} Voltar</a></nav>
-    <div class="cab"><div><h1>${esc(c.protocolo)}</h1><p class="sub">${esc(c.subcategoria || c.categoria)} · ${esc(c.local)}</p></div>
-      <div>${tagStatus(c.status, c.terceiro)}</div></div>
+    ${hero({ migalha: `<nav class="migalha" aria-label="Caminho"><a href="javascript:history.back()">${ic("voltar")} Voltar</a></nav>`,
+      olho: esc(c.categoria), titulo: esc(c.protocolo), sub: `${esc(c.subcategoria || c.categoria)} · ${esc(c.local)}`,
+      direita: `<div>${tagStatus(c.status, c.terceiro)}</div>` })}
     <div class="card card-pad">
       ${c.status === "Cancelado" ? aviso("atencao", `Chamado cancelado${c.motivo ? ": " + esc(c.motivo) : "."}`)
         : `<ol class="passos" aria-label="Etapas">${c.etapas.map(e => `<li class="passo ${e.estado}"><span class="bola">${e.estado === "feito" ? ic("check") : ""}</span>${esc(e.nome)}<span class="sr"> — ${e.estado === "feito" ? "concluída" : e.estado === "atual" ? "etapa atual" : "pendente"}</span></li>`).join("")}</ol>`}

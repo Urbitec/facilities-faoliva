@@ -7,7 +7,7 @@ Suprimentos, TI, gestores e gerentes, no computador, todo dia.
 Sensação desejada: **simples como um catálogo de serviços** para quem abre, e **organizado como o SPFAO**
 para quem trata. Mesma família visual do SPFAO, para os sistemas da F A Oliva parecerem um produto só.
 
-> A direção vem do SPFAO (tokens, DM Sans, menu lateral branco) e da tela de abertura do GLPI que o
+> A direção vem do SPFAO (tokens, DM Sans, menu lateral escuro) e da tela de abertura do GLPI que o
 > pessoal já conhece (catálogo de cards com ícone, descrição e exemplos). Não foi comparada com sites externos.
 
 ## Cor (iguais ao SPFAO)
@@ -61,11 +61,13 @@ Vermelho de marca ≠ vermelho de erro. Reprovar/Recusar são botões secundári
 
 ## Componentes
 
-- **Menu lateral (desktop ≥ 1024px):** branco, 248px, logo no topo, itens com ícone de linha 18px;
-  ativo com fundo `--primary-tint`, texto primário e barra de 3px à esquerda. Rodapé com avatar
-  (iniciais em `--accent`), nome e "Sair". No celular vira gaveta com fundo escurecido e botão de menu no topo.
+- **Menu lateral (desktop ≥ 1024px):** escuro `#0F1923` (como o SPFAO original), 248px, logo vermelho no topo,
+  itens com ícone de linha 18px em `#C3CCD8`; ativo com degradê vermelho translúcido, texto branco e barra
+  vermelha de 4px. Rodapé `#142131` com avatar vermelho, nome e "Sair". No celular vira gaveta, e a barra do topo também fica escura.
+- **Cabeçalho de destaque (hero):** catálogo, tipos e chamado. Degradê `--accent` → `#0F1923` com brilho vermelho
+  radial nos cantos, título branco 30px, sobretítulo em `#FFB3BD` maiúsculo, busca branca com sombra.
 - **Catálogo (tela inicial do usuário comum):** cards grandes em grade (1 col celular, 2 tablet, 3 desktop):
-  ícone 56px em quadrado `--primary-tint`, título, descrição de uma linha e "Ex.: …" em `--text-muted`.
+  ícone branco 56px em quadrado vermelho sólido com sombra (como os ícones do GLPI), título em `--accent`, título, descrição de uma linha e "Ex.: …" em `--text-muted`.
   Clicar abre o segundo nível (tipos) no mesmo formato, e depois o formulário. Busca no topo.
 - **Botões:** primário vermelho; secundário branco com borda; perigo secundário com texto de erro;
   aprovar/aceitar/concluir em verde de status. Altura 40px (44px no celular).
