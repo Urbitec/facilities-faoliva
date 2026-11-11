@@ -9,365 +9,264 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* ═══════════ tokens (ver DESIGN.md — mesma família do SPFAO) ═══════════ */
 :root {
-  --primary: #C8102E; --primary-dark: #A50D26; --primary-tint: #FCEBEE;
-  --accent: #1B2A4A; --accent-soft: #E9EDF5;
-  --bg: #F4F5F7; --bg-card: #FFFFFF;
-  --text: #1F2533; --text-secondary: #4F5666; --text-muted: #686F7D;
-  --border: #E3E6EC; --border-light: #EEF0F4; --border-strong: #D0D5DD;
-  --success: #15803D; --success-bg: #ECFDF3; --success-border: #ABEFC6;
-  --warning: #B45309; --warning-bg: #FFFBEB; --warning-border: #FDE68A;
-  --danger: #B42318; --danger-bg: #FEF3F2; --danger-border: #FECDCA;
-  --info: #1D4ED8; --info-bg: #EFF6FF; --info-border: #BFDBFE;
-  --neutral-bg: #F1F3F6;
-  --radius: 12px; --radius-sm: 8px;
-  --shadow: 0 1px 2px rgba(16,24,40,.05);
-  --shadow-hover: 0 8px 24px rgba(16,24,40,.08);
-  --shadow-lg: 0 16px 40px rgba(16,24,40,.16);
-  --ring: 0 0 0 3px rgba(200,16,46,.14);
-  --t: .15s ease;
-  --sidebar: 248px;
+  --red: #C8102E; --red-dark: #A50D26; --red-wash: #FDF2F4;
+  --navy: #1B2A4A; --menu: #0F1923; --menu-hover: #18273A; --menu-txt: #BFC8D4; --menu-muted: #7F8B9B;
+  --bg: #F5F6F8; --surface: #FFFFFF; --line: #D9DEE5; --line-soft: #E9ECF1;
+  --text: #1F2533; --text-2: #4A5262; --muted: #667085;
+  --ok: #15803D; --ok-bg: #EDF8F1; --ok-line: #B7E1C6;
+  --warn: #A15C07; --warn-bg: #FFF7E8; --warn-line: #F4D79B;
+  --info: #1D4ED8; --info-bg: #EFF4FF; --info-line: #C6D5FB;
+  --err: #B42318; --err-bg: #FEF3F2; --err-line: #FBCFCB;
+  --gray-bg: #F1F3F6;
+  --r: 6px; --r-lg: 8px;
+  --ring: 0 0 0 3px rgba(200,16,46,.15);
+  --sidebar: 240px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; }
 body { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5;
-  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
-  -webkit-text-size-adjust: 100%; }
+  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
-a { color: var(--primary); }
+a { color: var(--red); }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-::selection { background: var(--primary); color: #fff; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: 12px; top: -48px; background: var(--primary); color: #fff; padding: 8px 14px;
-  border-radius: var(--radius-sm); z-index: 200; text-decoration: none; font-weight: 600; }
+.skip { position: absolute; left: 12px; top: -48px; background: var(--red); color: #fff; padding: 8px 14px; border-radius: var(--r); z-index: 200; text-decoration: none; font-weight: 600; }
 .skip:focus { top: 12px; }
 svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* ═══════════ shell ═══════════ */
+/* ── menu lateral (escuro, como o SPFAO) ── */
 .shell { display: flex; min-height: 100vh; }
-.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); background: #fff; border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; z-index: 40; transition: transform var(--t); }
-.brand { display: flex; align-items: center; gap: 10px; padding: 20px 20px 16px; text-decoration: none; color: var(--text); }
-.brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center;
-  font-weight: 700; font-size: 15px; letter-spacing: -.5px; }
-.brand b { display: block; font-size: 15px; line-height: 1.2; }
-.brand small { color: var(--text-muted); font-size: 12px; }
-.nav { flex: 1; overflow-y: auto; padding: 8px 12px; }
-.nav-sec { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); padding: 16px 10px 6px; }
-.nav a { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin: 2px 0; border-radius: var(--radius-sm);
-  color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: background var(--t), color var(--t); }
-.nav a:hover { background: var(--bg); color: var(--text); }
-.nav a.ativo { background: var(--primary-tint); color: var(--primary); font-weight: 600; }
-.nav a.ativo::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--primary); }
-.nav .qtd { margin-left: auto; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
-.perfil { border-top: 1px solid var(--border); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center;
-  font-size: 13px; font-weight: 700; flex: none; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); background: var(--menu); display: flex; flex-direction: column; z-index: 40; transition: transform .15s ease; }
+.brand { display: block; padding: 22px 20px 20px; text-decoration: none; color: #fff; }
+.brand b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.brand b::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--red); margin-right: 8px; vertical-align: 1px; }
+.brand small { display: block; color: var(--menu-muted); font-size: 13px; margin-top: 2px; padding-left: 18px; }
+.nav { flex: 1; overflow-y: auto; padding: 4px 10px 16px; }
+.nav-sec { font-size: 12px; font-weight: 600; color: var(--menu-muted); padding: 18px 12px 6px; }
+.nav a { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin: 1px 0; border-radius: var(--r);
+  color: var(--menu-txt); text-decoration: none; font-weight: 500; }
+.nav a:hover { background: var(--menu-hover); color: #fff; }
+.nav a.ativo { background: var(--menu-hover); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--red); }
+.nav a.ativo svg.i { color: #F2667A; }
+.nav .qtd { margin-left: auto; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; border-radius: 10px; padding: 0 7px; line-height: 20px; }
+.sidebar :focus-visible { outline-color: #F2667A; }
+.perfil { border-top: 1px solid rgba(255,255,255,.07); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: #2A3B52; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
 .perfil-txt { min-width: 0; flex: 1; line-height: 1.3; }
-.perfil-txt b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.perfil-txt small { color: var(--text-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-.btn-icone { background: none; border: 0; cursor: pointer; color: var(--text-muted); width: 36px; height: 36px; border-radius: var(--radius-sm);
-  display: grid; place-items: center; }
-.btn-icone:hover { background: var(--bg); color: var(--text); }
+.perfil-txt b { display: block; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.perfil-txt small { display: block; color: var(--menu-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn-icone { background: none; border: 0; cursor: pointer; color: var(--menu-muted); width: 36px; height: 36px; border-radius: var(--r); display: grid; place-items: center; }
+.btn-icone:hover { background: var(--menu-hover); color: #fff; }
 .conteudo { flex: 1; margin-left: var(--sidebar); min-width: 0; }
 .topbar { display: none; }
-main { max-width: 1120px; margin: 0 auto; padding: 32px; padding-bottom: 64px; }
+main { max-width: 1080px; margin: 0 auto; padding: 36px 40px 64px; }
 .veu { display: none; }
-
 @media (max-width: 1023px) {
-  .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+  .sidebar { transform: translateX(-100%); }
   body.menu-aberto .sidebar { transform: none; }
-  body.menu-aberto .veu { display: block; position: fixed; inset: 0; background: rgba(16,24,40,.45); z-index: 30; }
+  body.menu-aberto .veu { display: block; position: fixed; inset: 0; background: rgba(15,25,35,.5); z-index: 30; }
   .conteudo { margin-left: 0; }
-  .topbar { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 20; background: #fff;
-    border-bottom: 1px solid var(--border); padding: 8px 12px; }
-  .topbar .brand { padding: 0; }
-  .topbar .brand-mark { width: 30px; height: 30px; font-size: 13px; border-radius: 8px; }
+  .topbar { display: flex; align-items: center; gap: 6px; position: sticky; top: 0; z-index: 20; background: var(--menu); padding: 6px 10px; }
+  .topbar .brand { padding: 0; } .topbar .brand small { display: none; } .topbar .brand b { font-size: 15px; }
+  .topbar .btn-icone { color: #fff; }
   main { padding: 20px 16px 56px; }
 }
 
-/* ═══════════ tipografia e blocos ═══════════ */
-.cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-h1 { font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -.01em; }
+/* ── cabeçalho das telas ── */
+.cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 26px; line-height: 32px; font-weight: 700; color: var(--navy); letter-spacing: -.015em; }
 h1:focus { outline: none; }
-.sub { color: var(--text-muted); margin-top: 4px; }
-h2 { font-size: 15px; line-height: 22px; font-weight: 700; }
-.migalha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-.migalha a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
-.migalha a:hover { color: var(--primary); text-decoration: underline; }
-.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sub { color: var(--text-2); margin-top: 4px; font-size: 15px; }
+h2 { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--navy); }
+.titulo-linha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.migalha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.migalha svg.i { width: 14px; height: 14px; }
+.migalha a { color: var(--text-2); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.migalha a:hover { color: var(--red); text-decoration: underline; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .card-pad { padding: 20px; }
-.card-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.card-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
 
-/* ═══════════ botões e campos ═══════════ */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
-  border-radius: var(--radius-sm); border: 1px solid var(--primary); background: var(--primary); color: #fff; font-weight: 600;
-  cursor: pointer; text-decoration: none; white-space: nowrap; transition: background var(--t), border-color var(--t), box-shadow var(--t); }
-.btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+/* ── botões e campos ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r);
+  border: 1px solid var(--red); background: var(--red); color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
 .btn:focus-visible { box-shadow: var(--ring); }
 .btn:disabled { opacity: .55; cursor: wait; }
-.btn.sec { background: #fff; color: var(--text); border-color: var(--border-strong); }
-.btn.sec:hover { background: var(--bg); }
-.btn.ok { background: var(--success); border-color: var(--success); }
-.btn.ok:hover { background: #116A32; }
-.btn.perigo { background: #fff; color: var(--danger); border-color: var(--danger-border); }
-.btn.perigo:hover { background: var(--danger-bg); }
+.btn.sec { background: var(--surface); color: var(--text); border-color: var(--line); }
+.btn.sec:hover { background: var(--bg); border-color: #C3CAD4; }
+.btn.ok { background: var(--ok); border-color: var(--ok); } .btn.ok:hover { background: #116A32; }
+.btn.perigo { background: var(--surface); color: var(--err); border-color: var(--err-line); } .btn.perigo:hover { background: var(--err-bg); }
 .btn.pq { min-height: 32px; padding: 0 12px; font-size: 13px; }
 .btn.bloco { width: 100%; }
 .acoes { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 640px) { .btn { min-height: 44px; } .btn.pq { min-height: 36px; } }
-
 .campo { display: block; margin-bottom: 16px; }
-.campo > .rot { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.campo .obr { color: var(--primary); }
-.ent, select.ent, textarea.ent { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm); background: #fff; transition: border-color var(--t), box-shadow var(--t); }
+.campo > .rot { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.campo .obr { color: var(--red); }
+.ent { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
 textarea.ent { min-height: 110px; resize: vertical; }
-.ent:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
-.ajuda { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.ent:hover { border-color: #C3CAD4; }
+.ent:focus { outline: none; border-color: var(--red); box-shadow: var(--ring); }
+.ajuda { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
 .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 @media (max-width: 640px) { .grade2 { grid-template-columns: 1fr; } }
-
-.foto-zona { display: flex; align-items: center; gap: 14px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
-  padding: 14px; cursor: pointer; background: #FAFBFC; transition: border-color var(--t), background var(--t); }
-.foto-zona:hover, .foto-zona:focus-within { border-color: var(--primary); background: var(--primary-tint); }
-.foto-zona .ico { width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-muted); flex: none; }
-.foto-zona img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex: none; }
+.foto-zona { display: flex; align-items: center; gap: 14px; border: 1px dashed #B8C0CC; border-radius: var(--r-lg); padding: 14px; cursor: pointer; background: #FAFBFC; }
+.foto-zona:hover, .foto-zona:focus-within { border-color: var(--red); background: var(--red-wash); }
+.foto-zona .ico { width: 40px; height: 40px; border-radius: var(--r); border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--muted); flex: none; }
+.foto-zona img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r); flex: none; }
 .foto-zona b { display: block; font-weight: 600; }
-.foto-zona small { color: var(--text-muted); }
+.foto-zona small { color: var(--muted); }
 
-/* ═══════════ avisos e etiquetas ═══════════ */
-.aviso { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px; border: 1px solid; margin-bottom: 16px; }
-.aviso .i { margin-top: 1px; }
-.aviso.erro { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-.aviso.info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-.aviso.atencao { background: var(--warning-bg); color: #92400E; border-color: var(--warning-border); }
-.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px;
-  border: 1px solid; white-space: nowrap; line-height: 18px; }
-.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.st-ag { color: var(--warning); background: var(--warning-bg); border-color: var(--warning-border); }
-.st-ex { color: var(--info); background: var(--info-bg); border-color: var(--info-border); }
-.st-ok { color: var(--success); background: var(--success-bg); border-color: var(--success-border); }
-.st-ca { color: var(--text-secondary); background: var(--neutral-bg); border-color: var(--border); }
-.chip { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 8px; }
+/* ── avisos e status ── */
+.aviso { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--r); padding: 11px 14px; font-size: 13px; border: 1px solid; margin-bottom: 16px; }
+.aviso .i { margin-top: 1px; width: 16px; height: 16px; }
+.aviso.erro { background: var(--err-bg); color: var(--err); border-color: var(--err-line); }
+.aviso.info { background: var(--info-bg); color: #1E3A8A; border-color: var(--info-line); }
+.aviso.atencao { background: var(--warn-bg); color: #7A4505; border-color: var(--warn-line); }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 4px; padding: 2px 8px; border: 1px solid; white-space: nowrap; line-height: 18px; }
+.st-ag { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-line); }
+.st-ex { color: var(--info); background: var(--info-bg); border-color: var(--info-line); }
+.st-ok { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+.st-ca { color: var(--text-2); background: var(--gray-bg); border-color: var(--line); }
 
-/* ═══════════ catálogo (estilo GLPI) ═══════════ */
-.busca { position: relative; width: min(340px, 100%); }
-.busca .i { position: absolute; left: 12px; top: 12px; color: var(--text-muted); }
+/* ── catálogo (como no GLPI) ── */
+.busca { position: relative; display: block; }
+.busca .i { position: absolute; left: 12px; top: 12px; color: var(--muted); }
 .busca .ent { padding-left: 38px; }
-.catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.busca-cat { margin-bottom: 20px; max-width: 520px; }
+.catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (max-width: 1100px) { .catalogo { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .catalogo { grid-template-columns: 1fr; gap: 12px; } }
-.servico { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #fff; border: 1px solid var(--border);
-  border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; color: inherit; position: relative;
-  transition: border-color var(--t), box-shadow var(--t), transform var(--t); min-height: 128px; }
-.servico:hover, .servico:focus-visible { border-color: var(--primary); box-shadow: var(--shadow-hover); transform: translateY(-1px); outline: none; }
-.servico .ico { width: 56px; height: 56px; border-radius: 14px; background: var(--primary-tint); color: var(--primary); display: grid; place-items: center; flex: none; }
-.servico .ico svg.i { width: 28px; height: 28px; stroke-width: 1.75; }
-.servico h2 { font-size: 16px; margin-bottom: 4px; }
-.servico p { color: var(--text-secondary); font-size: 13px; }
-.servico .ex { color: var(--text-muted); font-size: 12px; margin-top: 8px; }
-.servico .fluxo { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
-.servico .seta { position: absolute; right: 16px; top: 20px; color: var(--border-strong); transition: color var(--t), transform var(--t); }
-.servico:hover .seta, .servico:focus-visible .seta { color: var(--primary); transform: translateX(2px); }
-@media (max-width: 640px) { .servico { min-height: 0; padding: 16px; } .servico .ico { width: 48px; height: 48px; } .servico .seta { display: none; } }
-.resumo-servico { display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); }
-.resumo-servico .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-tint); color: var(--primary); display: grid; place-items: center; flex: none; }
-.resumo-servico b { display: block; font-size: 15px; }
-.resumo-servico small { color: var(--text-muted); }
+@media (max-width: 640px) { .catalogo { grid-template-columns: 1fr; } }
+.servico { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); text-decoration: none; color: inherit; }
+.servico:hover { border-color: var(--red); background: var(--red-wash); }
+.servico:focus-visible { outline: none; border-color: var(--red); box-shadow: var(--ring); }
+.servico .ico { color: var(--red); flex: none; padding-top: 2px; }
+.servico .ico svg.i { width: 40px; height: 40px; stroke-width: 1.5; }
+.servico h2 { margin-bottom: 4px; }
+.servico p { color: var(--text-2); font-size: 13px; }
+.servico .ex { color: var(--muted); margin-top: 6px; }
+.servico .passa { color: var(--muted); font-size: 12px; margin-top: 8px; }
+@media (max-width: 640px) { .servico { padding: 16px; } .servico .ico svg.i { width: 32px; height: 32px; } }
+.tipos { list-style: none; }
+.tipo { display: grid; grid-template-columns: 28px 1fr auto 18px; gap: 14px; align-items: center; padding: 14px 20px; text-decoration: none; color: inherit; border-bottom: 1px solid var(--line-soft); }
+.tipos li:last-child .tipo { border-bottom: 0; }
+.tipo:hover { background: var(--red-wash); }
+.tipo:focus-visible { outline: none; background: var(--red-wash); box-shadow: inset 3px 0 0 var(--red); }
+.tipo > .i { color: var(--red); width: 24px; height: 24px; }
+.tipo b { font-weight: 600; color: var(--text); }
+.tipo small { color: var(--muted); font-size: 13px; text-align: right; }
+.tipo .seta { color: #A8B0BC; }
+.tipo:hover .seta { color: var(--red); }
+.grupo-tipos { margin-bottom: 16px; }
+.grupo-tipos h2 { font-size: 13px; color: var(--text-2); padding: 12px 20px; border-bottom: 1px solid var(--line-soft); background: #FAFBFC; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+@media (max-width: 640px) { .tipo { grid-template-columns: 24px 1fr 16px; row-gap: 2px; padding: 12px 16px; } .tipo small { grid-column: 2; grid-row: 2; text-align: left; } .tipo .seta { grid-column: 3; grid-row: 1 / 3; } }
+.resumo-servico { display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); }
+.resumo-servico > .i { color: var(--red); width: 32px; height: 32px; stroke-width: 1.5; }
+.resumo-servico b { display: block; font-size: 15px; color: var(--navy); }
+.resumo-servico small { color: var(--muted); }
 
-/* ═══════════ listas de chamados ═══════════ */
-.abas { display: inline-flex; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
-.abas button { border: 0; background: none; border-radius: 7px; padding: 6px 14px; font-weight: 600; color: var(--text-secondary); cursor: pointer; font-size: 13px; }
-.abas button[aria-pressed=true] { background: var(--primary-tint); color: var(--primary); }
-.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.filtros .ent { width: auto; flex: 1 1 180px; }
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
-.kpi { padding: 16px; }
-.kpi small { display: block; color: var(--text-muted); font-size: 12px; font-weight: 600; }
-.kpi b { display: block; font-size: 28px; line-height: 34px; color: var(--accent); }
-.linhas { list-style: none; }
-.linha { display: grid; grid-template-columns: 150px 1fr 170px 130px 150px; gap: 12px; align-items: center; padding: 14px 20px;
-  border-bottom: 1px solid var(--border-light); text-decoration: none; color: inherit; transition: background var(--t); }
-.linhas li:last-child .linha { border-bottom: 0; }
-.linha:hover, .linha:focus-visible { background: #FAFBFC; outline: none; box-shadow: inset 3px 0 0 var(--primary); }
-.linha .prot { font-weight: 700; }
-.linha .cat b { display: block; font-weight: 600; }
-.linha .cat small, .linha .meta { color: var(--text-muted); font-size: 13px; }
-.linha-cab { display: grid; grid-template-columns: 150px 1fr 170px 130px 150px; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--border);
-  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); background: #FAFBFC;
-  border-radius: var(--radius) var(--radius) 0 0; }
-@media (max-width: 900px) {
-  .linha-cab { display: none; }
-  .linha { grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 16px; }
-  .linha .prot { grid-row: 1; grid-column: 1; } .linha .st { grid-row: 1; grid-column: 2; }
-  .linha .cat { grid-column: 1 / -1; } .linha .meta { grid-column: 1 / -1; }
-  .linha .meta.data { display: none; }
+/* ── listas de chamados ── */
+.abas { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
+.abas button { border: 0; border-right: 1px solid var(--line); background: none; padding: 7px 14px; font-weight: 600; color: var(--text-2); cursor: pointer; font-size: 13px; }
+.abas button:last-child { border-right: 0; }
+.abas button[aria-pressed=true] { background: var(--navy); color: #fff; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+.filtros .ent { width: auto; }
+.resumo-num { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
+.resumo-num div { padding: 14px 20px; border-right: 1px solid var(--line-soft); }
+.resumo-num div:last-child { border-right: 0; }
+.resumo-num b { display: block; font-size: 26px; line-height: 32px; color: var(--navy); }
+.resumo-num span { color: var(--text-2); font-size: 13px; }
+@media (max-width: 760px) { .resumo-num { grid-template-columns: 1fr 1fr; } .resumo-num div:nth-child(2) { border-right: 0; } .resumo-num div:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); } }
+.tabela-ch { width: 100%; border-collapse: collapse; }
+.tabela-ch th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-2); background: #FAFBFC; padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tabela-ch th:first-child { border-top-left-radius: var(--r-lg); } .tabela-ch th:last-child { border-top-right-radius: var(--r-lg); }
+.tabela-ch td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.tabela-ch tr:last-child td { border-bottom: 0; }
+.tabela-ch tbody tr { cursor: pointer; }
+.tabela-ch tbody tr:hover td { background: #FAFBFC; }
+.tabela-ch a.prot { font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap; }
+.tabela-ch a.prot:hover { color: var(--red); text-decoration: underline; }
+.tabela-ch .peq { display: block; color: var(--muted); font-size: 13px; }
+.tabela-ch td.data { white-space: nowrap; color: var(--text-2); }
+@media (max-width: 860px) {
+  .tabela-ch thead { display: none; }
+  .tabela-ch, .tabela-ch tbody, .tabela-ch tr, .tabela-ch td { display: block; }
+  .tabela-ch tr { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); position: relative; }
+  .tabela-ch tr:last-child { border-bottom: 0; }
+  .tabela-ch td { padding: 0; border: 0; }
+  .tabela-ch td.st { position: absolute; right: 16px; top: 12px; }
+  .tabela-ch td.data, .tabela-ch td.local { display: inline; color: var(--muted); font-size: 13px; }
+  .tabela-ch td.local::after { content: ", "; }
 }
-.vazio { text-align: center; padding: 48px 20px; color: var(--text-muted); }
-.vazio .ico { width: 56px; height: 56px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin: 0 auto 12px; }
-.vazio b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
-.carregando { padding: 48px; text-align: center; color: var(--text-muted); }
+.vazio { padding: 40px 20px; color: var(--text-2); }
+.vazio b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 4px; }
+.carregando { padding: 40px; color: var(--muted); }
 
-/* ═══════════ detalhe ═══════════ */
-.det-grade { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+/* ── detalhe ── */
+.det-grade { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; margin-top: 16px; }
 @media (max-width: 1023px) { .det-grade { grid-template-columns: 1fr; } }
-.passos { list-style: none; display: flex; margin: 4px 0 0; overflow-x: auto; padding-bottom: 4px; }
-.passo { flex: 1; min-width: 86px; text-align: center; font-size: 12px; color: var(--text-muted); position: relative; padding-top: 30px; font-weight: 500; }
-.passo .bola { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%; background: #fff;
-  border: 2px solid var(--border-strong); display: grid; place-items: center; z-index: 1; }
-.passo .bola svg.i { width: 13px; height: 13px; stroke-width: 3; }
-.passo::after { content: ""; position: absolute; top: 11px; right: 50%; width: 100%; height: 2px; background: var(--border); }
-.passo:first-child::after { display: none; }
-.passo.feito { color: var(--success); } .passo.feito .bola { background: var(--success); border-color: var(--success); color: #fff; }
-.passo.feito::after, .passo.atual::after { background: var(--success); }
-.passo.atual { color: var(--primary); font-weight: 700; } .passo.atual .bola { border-color: var(--primary); box-shadow: var(--ring); }
-@media (max-width: 640px) { .passo { min-width: 64px; font-size: 11px; } }
-.passo.atual .bola::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
-dl.dados { display: grid; grid-template-columns: 170px 1fr; }
-dl.dados dt, dl.dados dd { padding: 10px 20px; border-bottom: 1px solid var(--border-light); }
-dl.dados dt { color: var(--text-muted); font-size: 13px; padding-right: 0; }
+.passos { list-style: none; display: flex; overflow-x: auto; }
+.passo { flex: 1; min-width: 80px; font-size: 13px; color: var(--muted); padding: 10px 12px 0 0; border-top: 3px solid var(--line); margin-right: 4px; }
+.passo:last-child { margin-right: 0; }
+.passo .bola { display: none; }
+.passo.feito { border-top-color: var(--ok); color: var(--ok); }
+.passo.atual { border-top-color: var(--red); color: var(--red); font-weight: 700; }
+@media (max-width: 640px) { .passo { min-width: 64px; font-size: 12px; } }
+dl.dados { display: grid; grid-template-columns: 160px 1fr; }
+dl.dados dt, dl.dados dd { padding: 10px 20px; border-bottom: 1px solid var(--line-soft); }
+dl.dados dt { color: var(--muted); font-size: 13px; padding-right: 0; }
 dl.dados dd { white-space: pre-line; }
 @media (max-width: 640px) { dl.dados { grid-template-columns: 1fr; } dl.dados dt { border: 0; padding-bottom: 0; } dl.dados dd { padding-top: 2px; } }
 .foto-det { display: block; padding: 16px 20px; }
-.foto-det img { max-width: 100%; max-height: 300px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
-.hist { list-style: none; padding: 8px 20px 16px; }
-.hist li { position: relative; padding: 10px 0 10px 22px; border-left: 2px solid var(--border); margin-left: 6px; }
-.hist li::before { content: ""; position: absolute; left: -7px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
-.hist li:last-child { border-left-color: transparent; }
-.hist .q { font-size: 12px; color: var(--text-muted); }
-.hist .o { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+.foto-det img { max-width: 100%; max-height: 300px; border-radius: var(--r); border: 1px solid var(--line); }
+.hist { list-style: none; padding: 4px 20px 12px; }
+.hist li { padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.hist li:last-child { border-bottom: 0; }
+.hist .q { font-size: 12px; color: var(--muted); }
+.hist .o { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 
-/* ═══════════ modal, toast ═══════════ */
-.fundo-modal { position: fixed; inset: 0; background: rgba(16,24,40,.5); display: flex; align-items: flex-end; justify-content: center; z-index: 100; }
-.modal { background: #fff; width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
-@media (min-width: 641px) { .fundo-modal { align-items: center; } .modal { border-radius: var(--radius); } }
-.modal h2 { font-size: 18px; margin-bottom: 4px; }
-.modal .sub { margin: 0 0 16px; }
+/* ── modal, toast ── */
+.fundo-modal { position: fixed; inset: 0; background: rgba(15,25,35,.5); display: flex; align-items: flex-end; justify-content: center; z-index: 100; }
+.modal { background: #fff; width: 100%; max-width: 460px; border-radius: 12px 12px 0 0; padding: 24px; max-height: 92vh; overflow-y: auto; }
+@media (min-width: 641px) { .fundo-modal { align-items: center; } .modal { border-radius: var(--r-lg); } }
+.modal h2 { font-size: 19px; margin-bottom: 2px; }
+.modal .sub { font-size: 14px; margin: 0 0 16px; }
 .estrelas { display: flex; gap: 4px; margin-bottom: 16px; }
-.estrelas button { background: none; border: 0; cursor: pointer; color: var(--border-strong); padding: 2px; border-radius: 6px; }
+.estrelas button { background: none; border: 0; cursor: pointer; color: #C3CAD4; padding: 2px; border-radius: var(--r); }
 .estrelas button svg.i { width: 32px; height: 32px; }
-.estrelas button.on { color: #E8A100; } .estrelas button.on svg.i { fill: currentColor; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px;
-  border-radius: 10px; font-weight: 500; z-index: 300; box-shadow: var(--shadow-lg); max-width: 90vw; text-align: center; }
-.toast.erro { background: var(--danger); }
+.estrelas button.on { color: #D99A00; } .estrelas button.on svg.i { fill: currentColor; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--menu); color: #fff; padding: 10px 18px; border-radius: var(--r); font-weight: 500; z-index: 300; max-width: 90vw; text-align: center; }
+.toast.erro { background: var(--err); }
 
-/* ═══════════ login (mesmo desenho do SPFAO) ═══════════ */
-.login-page { min-height: 100vh; display: flex; background: #EEF0F5; position: relative; overflow: hidden; }
-.login-page::before { content: ""; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(200,16,46,.15) 0%, transparent 70%); }
-.login-page::after { content: ""; position: absolute; bottom: -30%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(200,16,46,.10) 0%, transparent 70%); }
-.login-esq { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px 80px; position: relative; z-index: 2; }
-.login-esq .brand-mark { width: 52px; height: 52px; font-size: 20px; border-radius: 14px; margin-bottom: 28px; }
-.login-esq h1 { font-size: 40px; line-height: 46px; max-width: 460px; }
-.login-esq h1 span { color: var(--primary); }
-.login-esq p { color: var(--text-secondary); font-size: 16px; max-width: 420px; margin-top: 14px; }
-.login-esq ul { list-style: none; margin-top: 28px; display: grid; gap: 12px; }
-.login-esq li { display: flex; gap: 10px; align-items: center; color: var(--text-secondary); font-weight: 500; }
-.login-esq li .i { color: var(--primary); }
-.login-dir { flex: 0 0 480px; display: flex; align-items: center; justify-content: center; padding: 32px; position: relative; z-index: 2; }
-.login-card { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); padding: 36px 32px; }
-.login-card h2 { font-size: 20px; margin-bottom: 4px; }
-.login-card .sub { margin-bottom: 24px; }
-.demo { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
-.demo b { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); display: block; margin-bottom: 8px; }
-@media (max-width: 900px) {
-  .login-page { flex-direction: column; }
-  .login-esq { padding: 32px 24px 0; flex: none; }
-  .login-esq h1 { font-size: 28px; line-height: 34px; }
-  .login-esq .brand-mark { margin-bottom: 16px; width: 44px; height: 44px; }
-  .login-esq ul, .login-esq p { display: none; }
-  .login-dir { flex: 1; align-items: flex-start; padding: 20px 16px 32px; }
-  .login-card { padding: 28px 22px; }
-}
+/* ── login ── */
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); }
+.login-card { width: 100%; max-width: 380px; }
+.login-card .brand { padding: 0 0 28px; color: var(--navy); }
+.login-card .brand small { color: var(--muted); }
+.login-box { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
+.login-box h2 { font-size: 20px; margin-bottom: 4px; }
+.login-box .sub { font-size: 14px; margin-bottom: 20px; }
+.demo { margin-top: 18px; }
+.demo p { font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
 
-/* ═══════════ admin ═══════════ */
+/* ── administração ── */
 .tabela { overflow-x: auto; }
 table.adm { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.adm th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted);
-  background: #FAFBFC; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-table.adm td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+table.adm th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-2); background: #FAFBFC; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.adm td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
 table.adm .ent { min-height: 36px; padding: 6px 10px; min-width: 200px; }
 table.adm tr.inativo td { opacity: .55; }
-.chk { display: inline-flex; align-items: center; gap: 6px; margin: 2px 10px 2px 0; white-space: nowrap; font-size: 13px; cursor: pointer; }
-.chk input { width: 16px; height: 16px; accent-color: var(--primary); }
+.chk { display: inline-flex; align-items: center; gap: 6px; margin: 2px 12px 2px 0; white-space: nowrap; font-size: 13px; cursor: pointer; }
+.chk input { width: 16px; height: 16px; accent-color: var(--red); }
 .cat-adm .grade4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
-.etapas-adm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 4px; margin-bottom: 16px; }
-.etapas-adm > span { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-right: 6px; }
-
-/* ═══════════ identidade SPFAO: menu escuro, cabeçalho de destaque, ícones sólidos ═══════════ */
-:root { --navy-900: #0F1923; --navy-800: #142131; --navy-700: #1A2D3F; --nav-txt: #C3CCD8; --nav-muted: #8693A3; }
-.sidebar { background: var(--navy-900); border-right: 0; }
-.sidebar .brand { color: #fff; padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,.06); }
-.sidebar .brand small { color: var(--nav-muted); }
-.brand-mark { box-shadow: 0 4px 12px rgba(200,16,46,.35); }
-.nav-sec { color: var(--nav-muted); padding-top: 20px; }
-.nav a { color: var(--nav-txt); }
-.nav a:hover { background: var(--navy-700); color: #fff; }
-.nav a.ativo { background: linear-gradient(90deg, rgba(200,16,46,.28), rgba(200,16,46,.08)); color: #fff; }
-.nav a.ativo svg.i { color: #FF5A6E; }
-.nav a.ativo::before { left: -12px; background: var(--primary); width: 4px; }
-.nav .qtd { box-shadow: 0 0 0 2px var(--navy-900); }
-.perfil { border-top: 1px solid rgba(255,255,255,.06); background: var(--navy-800); }
-.perfil-txt b { color: #fff; } .perfil-txt small { color: var(--nav-muted); }
-.perfil .avatar { background: var(--primary); }
-.perfil .btn-icone { color: var(--nav-muted); } .perfil .btn-icone:hover { background: var(--navy-700); color: #fff; }
-.sidebar :focus-visible { outline-color: #FF5A6E; }
-@media (max-width: 1023px) {
-  .topbar { background: var(--navy-900); border-bottom: 0; color: #fff; }
-  .topbar .brand { color: #fff; }
-  .topbar .btn-icone { color: #fff; } .topbar .btn-icone:hover { background: var(--navy-700); }
-}
-
-/* cabeçalho de destaque */
-.hero { position: relative; overflow: hidden; border-radius: 16px; padding: 32px 36px; margin-bottom: 24px; color: #fff;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--navy-900) 100%); display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
-.hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -260px; background: radial-gradient(circle, rgba(200,16,46,.45) 0%, transparent 65%); }
-.hero::after { content: ""; position: absolute; width: 360px; height: 360px; left: -120px; bottom: -220px; background: radial-gradient(circle, rgba(200,16,46,.22) 0%, transparent 65%); }
-.hero > * { position: relative; z-index: 1; }
-.hero .olho { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #FFB3BD; margin-bottom: 8px; }
-.hero h1 { font-size: 30px; line-height: 36px; color: #fff; }
-.hero p { color: #C9D2E0; margin-top: 6px; font-size: 15px; }
-.hero .busca { width: min(380px, 100%); }
-.hero .busca .ent { border: 0; min-height: 48px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-.hero .busca .i { top: 15px; }
-.hero .migalha { margin-bottom: 10px; color: #A9B4C4; }
-.hero .migalha a { color: #E6EBF2; }
-.hero .migalha a:hover { color: #fff; }
-.hero .btn.sec { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #fff; }
-.hero .btn.sec:hover { background: rgba(255,255,255,.16); }
-.hero .tag { font-size: 13px; padding: 4px 12px; }
-.hero .hero-ico { width: 56px; height: 56px; border-radius: 14px; background: var(--primary); display: grid; place-items: center; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(200,16,46,.4); }
-.hero .hero-ico svg.i { width: 28px; height: 28px; }
-@media (max-width: 640px) { .hero { padding: 24px 20px; border-radius: 14px; } .hero h1 { font-size: 24px; line-height: 30px; } }
-
-/* cards do catálogo com ícone sólido (como no GLPI) */
-.servico { border-color: var(--border); padding: 22px; }
-.servico::after { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--primary); opacity: 0; transition: opacity var(--t); }
-.servico:hover::after, .servico:focus-visible::after { opacity: 1; }
-.servico .ico { background: var(--primary); color: #fff; box-shadow: 0 6px 14px rgba(200,16,46,.28); }
-.servico h2 { color: var(--accent); }
-.servico .chip { background: var(--accent-soft); }
-
-/* cabeçalho das demais telas */
-.cab h1 { color: var(--accent); }
-.cab .sub { font-size: 14px; }
-
-/* indicadores */
-.kpi { display: flex; align-items: center; gap: 14px; padding: 18px; border-left: 4px solid var(--accent); }
-.kpi .k-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent); }
-.kpi.k-ag { border-left-color: var(--warning); } .kpi.k-ag .k-ico { background: var(--warning-bg); color: var(--warning); }
-.kpi.k-ma { border-left-color: var(--primary); } .kpi.k-ma .k-ico { background: var(--primary-tint); color: var(--primary); }
-.kpi.k-ex { border-left-color: var(--info); } .kpi.k-ex .k-ico { background: var(--info-bg); color: var(--info); }
-.kpi.k-te { border-left-color: var(--accent); }
-
-/* tabela de chamados */
-.linha-cab { background: var(--accent); color: #DDE3EC; }
-.linha .prot { color: var(--accent); }
-.card-cab { background: #FAFBFC; border-radius: var(--radius) var(--radius) 0 0; }
-.card-cab h2 { color: var(--accent); }
+.etapas-adm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 16px; }
+.etapas-adm > span { font-size: 13px; font-weight: 600; color: var(--text-2); margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -480,7 +379,7 @@ function classeStatus(s) {
   if (s === "Concluído") return "st-ok";
   return "st-ca";
 }
-const tagStatus = (s, terceiro) => `<span class="tag ${classeStatus(s)}">${esc(s)}${terceiro && s === "Em execução" ? " · terceiro" : ""}</span>`;
+const tagStatus = (s, terceiro) => `<span class="tag ${classeStatus(s)}">${esc(s)}${terceiro && s === "Em execução" ? " (terceiro)" : ""}</span>`;
 
 async function comBotao(btn, fn) {
   btn.disabled = true;
@@ -492,18 +391,9 @@ function telaLogin() {
   document.body.classList.remove("menu-aberto");
   $("#raiz").innerHTML = `
   <div class="login-page">
-    <div class="login-esq">
-      <div class="brand-mark" aria-hidden="true">FA</div>
-      <h1>Chamados <span>Facilities</span></h1>
-      <p>Peça manutenção, mobília, ar condicionado, limpeza e ergonomia para o seu posto de trabalho, e acompanhe tudo por aqui.</p>
-      <ul>
-        <li>${ic("check")} Escolha o serviço e descreva o que precisa</li>
-        <li>${ic("check")} A aprovação segue sozinha para o seu gestor</li>
-        <li>${ic("check")} Você recebe um e-mail a cada etapa</li>
-      </ul>
-    </div>
-    <div class="login-dir">
-      <main class="login-card" id="principal">
+    <main class="login-card" id="principal">
+      <div class="brand"><b>FA Oliva</b><small>Chamados de facilities</small></div>
+      <div class="login-box">
         <h2>Entrar</h2>
         <p class="sub">Use o mesmo usuário e senha do computador.</p>
         <div id="erroLogin" aria-live="polite"></div>
@@ -515,15 +405,13 @@ function telaLogin() {
           <button class="btn bloco">Entrar</button>
         </form>
         <div id="demo"></div>
-      </main>
-    </div>
+      </div>
+    </main>
   </div>`;
   const f = $("#fLogin");
   f.onsubmit = async ev => {
     ev.preventDefault();
-    if (!f.usuario.value.trim() || !f.senha.value) {
-      $("#erroLogin").innerHTML = aviso("erro", "Informe usuário e senha."); return;
-    }
+    if (!f.usuario.value.trim() || !f.senha.value) { $("#erroLogin").innerHTML = aviso("erro", "Informe usuário e senha."); return; }
     const btn = f.querySelector("button");
     btn.disabled = true; btn.textContent = "Entrando…";
     try {
@@ -537,7 +425,7 @@ function telaLogin() {
   f.usuario.focus();
   fetch("/api/modo").then(r => r.json()).then(m => {
     if (!m.dev) return;
-    $("#demo").innerHTML = `<div class="demo"><b>Modo de teste — entrar como</b>
+    $("#demo").innerHTML = `<div class="demo"><p>Modo de teste. Entrar como:</p>
       <div class="acoes">${m.usuarios.map(u => `<button type="button" class="btn sec pq" data-demo="${esc(u.email)}">${esc(u.nome)}</button>`).join("")}</div></div>`;
     $$("[data-demo]").forEach(b => b.onclick = () => { f.usuario.value = b.dataset.demo; f.senha.value = "teste"; f.requestSubmit(); });
   }).catch(() => {});
@@ -556,7 +444,7 @@ function montarShell() {
   $("#raiz").innerHTML = `
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="Menu">
-      <a class="brand" href="${telaInicial()}"><span class="brand-mark" aria-hidden="true">FA</span><span><b>Chamados</b><small>FA Oliva · Facilities</small></span></a>
+      <a class="brand" href="${telaInicial()}"><b>FA Oliva</b><small>Chamados</small></a>
       <nav class="nav" id="nav"></nav>
       <div class="perfil">
         <span class="avatar" aria-hidden="true" id="avatar"></span>
@@ -568,7 +456,7 @@ function montarShell() {
     <div class="conteudo">
       <div class="topbar">
         <button type="button" class="btn-icone" id="bMenu" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false" onclick="abrirMenu()">${ic("menu")}</button>
-        <a class="brand" href="${telaInicial()}"><span class="brand-mark" aria-hidden="true">FA</span><span><b>Chamados</b></span></a>
+        <a class="brand" href="${telaInicial()}"><b>FA Oliva</b></a>
       </div>
       <main id="principal" tabindex="-1"></main>
     </div>
@@ -604,11 +492,11 @@ async function iniciar() {
   try { EU = await api("/api/me"); } catch (e) {
     if (e.message === "Faça login.") return;
     const arquivo = location.protocol === "file:";
-    $("#raiz").innerHTML = `<div class="login-page"><div class="login-dir" style="flex:1"><main class="login-card" id="principal">
-      <h2>Não foi possível carregar</h2><p class="sub">&nbsp;</p>
+    $("#raiz").innerHTML = `<div class="login-page"><main class="login-card" id="principal"><div class="login-box">
+      <h2>Não foi possível carregar</h2><p class="sub">O sistema não respondeu.</p>
       ${aviso("erro", arquivo ? "Este arquivo não abre direto pelo navegador. Abra pelo endereço do sistema, com o serviço rodando."
         : "O servidor não respondeu: " + esc(e.message === "Failed to fetch" ? "sem conexão com a API" : e.message))}
-      <button class="btn bloco" onclick="location.reload()">Tentar de novo</button></main></div></div>`;
+      <button class="btn bloco" onclick="location.reload()">Tentar de novo</button></div></main></div>`;
     return;
   }
   montarShell();
@@ -664,53 +552,47 @@ async function telaCatalogo(catId, subId) {
   const dados = await carregarCats(!catId);
   const cat = catId ? dados.categorias.find(c => String(c.id) === catId) : null;
   if (catId && !cat) { location.replace("#/novo"); return; }
-
-  // Nível 3: formulário
   if (cat && (subId || !cat.subcategorias.length)) {
     const sub = subId && subId !== "-" ? cat.subcategorias.find(s => s.id === subId) : null;
     if (cat.subcategorias.length && !sub) { location.replace(`#/novo/${cat.id}`); return; }
     return telaFormulario(dados, cat, sub);
   }
-
   const m = $("#principal");
-  // Nível 2: tipos da categoria
-  if (cat) {
-    m.innerHTML = hero({
-        migalha: `<nav class="migalha" aria-label="Caminho"><a href="#/novo">Abrir chamado</a>${ic("seta")}<span>${esc(cat.nome)}</span></nav>`,
-        icone: iconeCategoria(cat.nome), titulo: esc(cat.nome), sub: "Escolha o tipo de serviço.",
-        direita: `<a class="btn sec" href="#/novo">${ic("voltar")} Voltar ao catálogo</a>` }) + `
-      <div class="catalogo">${cat.subcategorias.map(s => cardServico({
-        href: `#/novo/${cat.id}/${encodeURIComponent(s.id)}`, icone: iconeTipo(s.nome, cat.nome), titulo: s.nome,
-        texto: s.precisa_gerencia ? "Inclui aprovação da gerência." : "",
-        fluxo: fluxoTexto(cat, s) })).join("")}</div>`;
+
+  if (cat) {   // segundo nível: lista de tipos, como a lista de formulários do GLPI
+    const linha = s => `<li><a class="tipo" href="#/novo/${cat.id}/${encodeURIComponent(s.id)}">
+        ${ic(iconeTipo(s.nome, cat.nome))}<b>${esc(s.nome)}</b><small>${textoEtapas(cat, s)}</small>${ic("seta", 'class="i seta"')}</a></li>`;
+    const manut = cat.subcategorias.filter(s => !s.precisa_gerencia);
+    const aquis = cat.subcategorias.filter(s => s.precisa_gerencia);
+    const grupo = (titulo, lista) => lista.length ? `<div class="card grupo-tipos">${titulo ? `<h2>${titulo}</h2>` : ""}<ul class="tipos">${lista.map(linha).join("")}</ul></div>` : "";
+    const nomeAquis = aquis.some(s => sem(s.nome).startsWith("nova instal")) ? "Novas instalações" : "Compras";
+    m.innerHTML = `
+      <nav class="migalha" aria-label="Caminho"><a href="#/novo">Abrir chamado</a>${ic("seta")}<span>${esc(cat.nome)}</span></nav>
+      <div class="cab"><div><h1>${esc(cat.nome)}</h1><p class="sub">Escolha o tipo de serviço.</p></div></div>
+      ${manut.length && aquis.length ? grupo("Consertos e manutenção", manut) + grupo(nomeAquis + " (com aprovação da gerência)", aquis) : grupo("", cat.subcategorias)}`;
     return;
   }
 
-  // Nível 1: catálogo
-  const primeiroNome = (EU.nome || "").split(" ")[0];
-  m.innerHTML = hero({
-      olho: "Central de serviços", titulo: `${primeiroNome ? `Olá, ${esc(primeiroNome)}! ` : ""}Do que você precisa?`,
-      sub: "Escolha um serviço abaixo para abrir o seu chamado.",
-      direita: `<label class="busca"><span class="sr">Pesquisar serviços</span>${ic("busca")}
-        <input class="ent" type="search" id="qServ" placeholder="Pesquisar serviços…" autocomplete="off"></label>` }) + `
+  m.innerHTML = `
+    <div class="cab"><div><h1>Abrir chamado</h1><p class="sub">Escolha o serviço que você precisa.</p></div></div>
+    <label class="busca busca-cat"><span class="sr">Pesquisar serviços</span>${ic("busca")}
+      <input class="ent" type="search" id="qServ" placeholder="Pesquisar, por exemplo: cadeira, tomada, vazamento" autocomplete="off"></label>
     <div class="catalogo" id="gradeServ"></div>
-    <div id="semServ" hidden class="card vazio"><span class="ico">${ic("busca")}</span><b>Nenhum serviço encontrado</b>Tente outra palavra, como "cadeira" ou "elétrica".</div>`;
+    <div id="semServ" hidden class="card vazio"><b>Nenhum serviço encontrado</b>Tente outra palavra, ou escolha a categoria mais próxima.</div>`;
 
   const desenhar = q => {
     const t = sem(q).trim();
-    let cards;
+    let cards = [];
     if (!t) {
-      cards = dados.categorias.map(c => cardServico({
-        href: `#/novo/${c.id}`, icone: iconeCategoria(c.nome), titulo: c.nome, texto: c.descricao,
-        ex: c.exemplos, fluxo: c.subcategorias.length ? null : fluxoTexto(c, null) }));
+      cards = dados.categorias.map(c => cardServico({ href: `#/novo/${c.id}`, icone: iconeCategoria(c.nome), titulo: c.nome,
+        texto: c.descricao, ex: c.exemplos, passa: c.subcategorias.length ? "" : textoEtapas(c, null) }));
     } else {
-      cards = [];
       dados.categorias.forEach(c => {
         const casaCat = sem(c.nome + " " + c.descricao + " " + c.exemplos).includes(t);
         const subs = c.subcategorias.filter(s => sem(s.nome).includes(t));
         if (casaCat && !subs.length) cards.push(cardServico({ href: `#/novo/${c.id}`, icone: iconeCategoria(c.nome), titulo: c.nome, texto: c.descricao, ex: c.exemplos }));
         subs.forEach(s => cards.push(cardServico({ href: `#/novo/${c.id}/${encodeURIComponent(s.id)}`, icone: iconeTipo(s.nome, c.nome),
-          titulo: s.nome, texto: c.nome, fluxo: fluxoTexto(c, s) })));
+          titulo: s.nome, texto: c.nome, passa: textoEtapas(c, s) })));
       });
     }
     $("#gradeServ").innerHTML = cards.join("");
@@ -720,20 +602,15 @@ async function telaCatalogo(catId, subId) {
   desenhar("");
 }
 
-function hero({ olho, titulo, sub, direita = "", icone = "", migalha = "" }) {
-  return `<section class="hero">
-    <div>${migalha}${icone ? `<span class="hero-ico">${ic(icone)}</span>` : ""}${olho ? `<span class="olho">${olho}</span>` : ""}
-      <h1>${titulo}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${direita}</section>`;
+
+function textoEtapas(c, s) {
+  const et = fluxoTexto(c, s);
+  return et.length ? "Passa por " + et.join(", ").replace(/, ([^,]*)$/, " e $1").toLowerCase().replace("sst", "SST") + "." : "Não precisa de aprovação.";
 }
 
-function cardServico({ href, icone, titulo, texto, ex, fluxo }) {
-  return `<a class="servico" href="${href}">
-    <span class="ico">${ic(icone)}</span>
-    <span><h2>${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ""}
-      ${ex ? `<p class="ex">Ex.: ${esc(ex)}</p>` : ""}
-      ${fluxo ? `<span class="fluxo">${fluxo.length ? fluxo.map(f => `<span class="chip">${f}</span>`).join("") : '<span class="chip">Sem aprovação</span>'}</span>` : ""}
-    </span>
-    <span class="seta">${ic("seta")}</span></a>`;
+function cardServico({ href, icone, titulo, texto, ex, passa }) {
+  return `<a class="servico" href="${href}"><span class="ico">${ic(icone)}</span>
+    <span><h2>${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ""}${ex ? `<p class="ex">Ex.: ${esc(ex)}</p>` : ""}${passa ? `<p class="passa">${passa}</p>` : ""}</span></a>`;
 }
 
 /* reduz a foto no celular antes de enviar */
@@ -760,16 +637,16 @@ function telaFormulario(dados, cat, sub) {
   $("#principal").innerHTML = `
     <nav class="migalha" aria-label="Caminho"><a href="#/novo">Abrir chamado</a>${ic("seta")}
       ${sub ? `<a href="#/novo/${cat.id}">${esc(cat.nome)}</a>${ic("seta")}<span>${esc(sub.nome)}</span>` : `<span>${esc(cat.nome)}</span>`}</nav>
-    <div class="cab"><div><h1>Novo chamado</h1><p class="sub">Descreva o que precisa. Os campos com * são obrigatórios.</p></div></div>
+    <div class="cab"><div><h1>${esc(sub ? sub.nome : cat.nome)}</h1><p class="sub">Descreva o que você precisa. Campos com * são obrigatórios.</p></div></div>
     <form class="card" id="fNovo" novalidate style="max-width:760px">
       <div class="resumo-servico">
-        <span class="ico">${ic(sub ? iconeTipo(sub.nome, cat.nome) : iconeCategoria(cat.nome))}</span>
+        ${ic(sub ? iconeTipo(sub.nome, cat.nome) : iconeCategoria(cat.nome))}
         <span style="flex:1;min-width:0"><b>${esc(sub ? sub.nome : cat.nome)}</b><small>${esc(sub ? cat.nome : cat.descricao)}</small></span>
-        <a class="btn sec pq" href="${voltar}">Trocar</a>
+        <a class="btn sec pq" href="${voltar}">Trocar serviço</a>
       </div>
       <div class="card-pad">
         ${falta.length ? aviso("erro", `Seu cadastro está sem <b>${falta.join(" e ")}</b> definido. Procure o TI para regularizar antes de abrir este tipo de chamado.`)
-          : aviso("info", etapas.length ? `Depois de aberto, o chamado passa por: <b>${etapas.join(" → ")}</b>, e segue para a equipe de <b>${esc(nomeEquipe(cat.equipe_execucao))}</b>. Você recebe um e-mail a cada etapa.`
+          : aviso("info", etapas.length ? `Depois de aberto, o chamado passa por: <b>${etapas.join(", ")}</b>, e segue para a equipe de <b>${esc(nomeEquipe(cat.equipe_execucao))}</b>. Você recebe um e-mail a cada etapa.`
                                        : `Este chamado não precisa de aprovação: vai direto para a equipe de <b>${esc(nomeEquipe(cat.equipe_execucao))}</b>.`)}
         <div class="grade2">
           <label class="campo"><span class="rot">Local <span class="obr">*</span></span>
@@ -843,18 +720,19 @@ async function telaLista(escopo) {
   const [titulo, sub] = TITULOS[escopo];
   const comFiltro = escopo === "todos" || escopo === "painel";
   const cats = comFiltro ? (await carregarCats()).categorias : [];
+  const comSolicitante = escopo !== "meus";
   $("#principal").innerHTML = `
     <div class="cab"><div><h1>${titulo}</h1><p class="sub">${sub}</p></div>
-      ${escopo === "meus" ? `<a class="btn" href="#/novo">${ic("catalogo")} Abrir chamado</a>` : ""}</div>
-    ${escopo === "painel" ? `<div class="kpis" id="kpis"></div>` : ""}
+      ${escopo === "meus" ? `<a class="btn" href="#/novo">Abrir chamado</a>` : ""}</div>
+    ${escopo === "painel" ? `<div class="card resumo-num" id="kpis"></div>` : ""}
     ${escopo === "meus" ? `<div class="filtros"><div class="abas" role="group" aria-label="Filtrar">
         <button type="button" data-f="abertos" aria-pressed="true">Em andamento</button>
         <button type="button" data-f="fechados" aria-pressed="false">Finalizados</button>
         <button type="button" data-f="todos" aria-pressed="false">Todos</button></div></div>` : ""}
     ${comFiltro ? `<div class="filtros">
-      <label class="busca" style="width:auto;flex:2 1 240px"><span class="sr">Buscar</span>${ic("busca")}<input class="ent" type="search" id="fq" placeholder="Protocolo, local, descrição, solicitante…"></label>
-      <label style="flex:1 1 180px;display:flex"><span class="sr">Categoria</span><select class="ent" id="fcat"><option value="">Todas as categorias</option>${cats.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join("")}</select></label>
-      ${escopo === "todos" ? `<label style="flex:1 1 180px;display:flex"><span class="sr">Status</span><select class="ent" id="fst"><option value="">Todos os status</option>${STATUS_LISTA.map(s => `<option>${s}</option>`).join("")}</select></label>` : ""}
+      <label class="busca" style="flex:2 1 260px"><span class="sr">Buscar</span>${ic("busca")}<input class="ent" style="width:100%" type="search" id="fq" placeholder="Protocolo, local, descrição ou solicitante"></label>
+      <label style="flex:1 1 180px"><span class="sr">Categoria</span><select class="ent" style="width:100%" id="fcat"><option value="">Todas as categorias</option>${cats.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join("")}</select></label>
+      ${escopo === "todos" ? `<label style="flex:1 1 180px"><span class="sr">Status</span><select class="ent" style="width:100%" id="fst"><option value="">Todos os status</option>${STATUS_LISTA.map(s => `<option>${s}</option>`).join("")}</select></label>` : ""}
     </div>` : ""}
     <div class="card" id="lista"><div class="carregando">Carregando…</div></div>`;
 
@@ -868,29 +746,32 @@ async function telaLista(escopo) {
     if (escopo === "painel") {
       const conta = f => itens.filter(f).length;
       $("#kpis").innerHTML = [
-        ["Aguardando aprovação", conta(c => ["Aguardando SST", "Aguardando Gestor", "Aguardando Gerência"].includes(c.status)), "k-ag", "inbox"],
-        ["Aguardando Manutenção", conta(c => c.status === "Aguardando Manutenção"), "k-ma", "chave"],
-        ["Em execução", conta(c => c.status === "Em execução"), "k-ex", "painel"],
-        ["Com terceiro", conta(c => c.terceiro && c.status === "Em execução"), "k-te", "usuarios"],
-      ].map(([t, n, cls, i]) => `<div class="card kpi ${cls}"><span class="k-ico">${ic(i)}</span><span><small>${t}</small><b>${n}</b></span></div>`).join("");
+        ["aguardando aprovação", conta(c => ["Aguardando SST", "Aguardando Gestor", "Aguardando Gerência"].includes(c.status))],
+        ["aguardando a Manutenção", conta(c => c.status === "Aguardando Manutenção")],
+        ["em execução", conta(c => c.status === "Em execução")],
+        ["com terceiro", conta(c => c.terceiro && c.status === "Em execução")],
+      ].map(([t, n]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
     }
     if (!vis.length) {
       const msg = {
-        meus: itens.length ? ["Nada por aqui", "Nenhum chamado neste filtro."] : ["Você ainda não abriu chamados", 'Quando precisar de algo, use <a href="#/novo">Abrir chamado</a>.'],
-        pendencias: ["Tudo em dia", "Nenhum chamado aguardando você."],
-        painel: ["Nenhum chamado em aberto", "Quando alguém abrir um chamado, ele aparece aqui."],
+        meus: itens.length ? ["Nenhum chamado neste filtro", "Troque o filtro acima para ver os outros."] : ["Você ainda não abriu chamados", 'Para pedir um serviço, use <a href="#/novo">Abrir chamado</a>.'],
+        pendencias: ["Nada aguardando você", "Quando um chamado precisar da sua aprovação ou execução, ele aparece aqui."],
+        painel: ["Nenhum chamado em aberto", "Os chamados abertos aparecem aqui até serem concluídos."],
         todos: ["Nenhum chamado encontrado", "Mude a busca ou os filtros."],
       }[escopo];
-      $("#lista").innerHTML = `<div class="vazio"><span class="ico">${ic(escopo === "pendencias" ? "check" : "inbox")}</span><b>${msg[0]}</b>${msg[1]}</div>`;
+      $("#lista").innerHTML = `<div class="vazio"><b>${msg[0]}</b>${msg[1]}</div>`;
       return;
     }
-    $("#lista").innerHTML = `<div class="linha-cab" aria-hidden="true"><span>Protocolo</span><span>Serviço</span><span>Local</span><span>Aberto em</span><span>Status</span></div>
-      <ul class="linhas">${vis.map(c => `<li><a class="linha" href="#/chamado/${c.id}">
-        <span class="prot">${esc(c.protocolo)}</span>
-        <span class="cat"><b>${esc(c.subcategoria || c.categoria)}</b><small>${c.subcategoria ? esc(c.categoria) : ""}${escopo !== "meus" ? `${c.subcategoria ? " · " : ""}${esc(c.solicitante)}` : ""}</small></span>
-        <span class="meta">${esc(c.local)}</span>
-        <span class="meta data">${esc(c.abertura)}</span>
-        <span class="st">${tagStatus(c.status, c.terceiro)}</span></a></li>`).join("")}</ul>`;
+    $("#lista").innerHTML = `<table class="tabela-ch"><thead><tr><th scope="col">Protocolo</th><th scope="col">Serviço</th>
+      ${comSolicitante ? '<th scope="col">Solicitante</th>' : ""}<th scope="col">Local</th><th scope="col">Aberto em</th><th scope="col">Status</th></tr></thead>
+      <tbody>${vis.map(c => `<tr data-id="${c.id}">
+        <td><a class="prot" href="#/chamado/${c.id}">${esc(c.protocolo)}</a></td>
+        <td>${esc(c.subcategoria || c.categoria)}${c.subcategoria ? `<span class="peq">${esc(c.categoria)}</span>` : ""}</td>
+        ${comSolicitante ? `<td>${esc(c.solicitante)}</td>` : ""}
+        <td class="local">${esc(c.local)}</td>
+        <td class="data">${esc(c.abertura)}</td>
+        <td class="st">${tagStatus(c.status, c.terceiro)}</td></tr>`).join("")}</tbody></table>`;
+    $$("#lista tbody tr").forEach(tr => tr.onclick = ev => { if (!ev.target.closest("a")) location.hash = `#/chamado/${tr.dataset.id}`; });
   };
   const carregar = async () => {
     const p = new URLSearchParams({ escopo });
@@ -937,12 +818,12 @@ async function telaDetalhe(id, abrirAvaliacao) {
   ].filter(([k, v]) => k && v);
 
   $("#principal").innerHTML = `
-    ${hero({ migalha: `<nav class="migalha" aria-label="Caminho"><a href="javascript:history.back()">${ic("voltar")} Voltar</a></nav>`,
-      olho: esc(c.categoria), titulo: esc(c.protocolo), sub: `${esc(c.subcategoria || c.categoria)} · ${esc(c.local)}`,
-      direita: `<div>${tagStatus(c.status, c.terceiro)}</div>` })}
+    <nav class="migalha" aria-label="Caminho"><a href="javascript:history.back()">${ic("voltar")} Voltar</a></nav>
+    <div class="cab"><div><div class="titulo-linha"><h1>${esc(c.protocolo)}</h1>${tagStatus(c.status, c.terceiro)}</div>
+      <p class="sub">${esc(c.subcategoria ? c.categoria + " › " + c.subcategoria : c.categoria)}, ${esc(c.local)}</p></div></div>
     <div class="card card-pad">
       ${c.status === "Cancelado" ? aviso("atencao", `Chamado cancelado${c.motivo ? ": " + esc(c.motivo) : "."}`)
-        : `<ol class="passos" aria-label="Etapas">${c.etapas.map(e => `<li class="passo ${e.estado}"><span class="bola">${e.estado === "feito" ? ic("check") : ""}</span>${esc(e.nome)}<span class="sr"> — ${e.estado === "feito" ? "concluída" : e.estado === "atual" ? "etapa atual" : "pendente"}</span></li>`).join("")}</ol>`}
+        : `<ol class="passos" aria-label="Etapas">${c.etapas.map(e => `<li class="passo ${e.estado}">${esc(e.nome)}<span class="sr"> — ${e.estado === "feito" ? "concluída" : e.estado === "atual" ? "etapa atual" : "pendente"}</span></li>`).join("")}</ol>`}
       ${c.acoes.length ? `<div class="acoes" style="margin-top:20px">${c.acoes.map(a =>
         `<button type="button" class="${ACOES[a][1]}" data-acao="${a}">${ic(ACOES[a][2])} ${ACOES[a][0]}</button>`).join("")}</div>` : ""}
     </div>
@@ -952,7 +833,7 @@ async function telaDetalhe(id, abrirAvaliacao) {
         ${c.foto ? `<a class="foto-det" href="${c.foto}" target="_blank" rel="noopener"><img src="${c.foto}" alt="Foto enviada no chamado"></a>` : ""}
       </div>
       <div class="card"><div class="card-cab"><h2>Histórico</h2></div>
-        <ul class="hist">${c.historico.map(h => `<li><div class="q">${esc(h.data)} · ${esc(h.etapa)}</div>
+        <ul class="hist">${c.historico.map(h => `<li><div class="q">${esc(h.data)}, etapa ${esc(h.etapa)}</div>
           <div><b>${esc(h.acao)}</b> por ${esc(h.usuario)}</div>${h.observacao ? `<div class="o">${esc(h.observacao)}</div>` : ""}</li>`).join("")}</ul>
       </div>
     </div>`;
@@ -978,7 +859,7 @@ function dialogoAcao(c, acao, origem) {
   fundo.innerHTML = `
     <form class="modal" role="dialog" aria-modal="true" aria-labelledby="mTit" novalidate>
       <h2 id="mTit">${cfg.t}</h2>
-      <p class="sub">${esc(c.protocolo)} · ${esc(c.subcategoria || c.categoria)}</p>
+      <p class="sub">${esc(c.protocolo)}, ${esc(c.subcategoria || c.categoria)}</p>
       ${cfg.av ? aviso("info", cfg.av) : ""}
       ${cfg.nota ? `<div class="estrelas" role="radiogroup" aria-label="Nota de 1 a 5">${[1, 2, 3, 4, 5].map(n =>
         `<button type="button" role="radio" aria-checked="false" aria-label="${n} de 5" data-n="${n}">${ic("estrela")}</button>`).join("")}</div>` : ""}
@@ -1066,7 +947,7 @@ async function admUsuarios() {
     }
     $("#tbU").innerHTML = us.length ? us.map(u => `
       <tr data-id="${u.id}" class="${u.ativo ? "" : "inativo"}">
-        <td><b>${esc(u.nome)}</b><br><small style="color:var(--text-muted)">${esc(u.email)}${u.setor ? " · " + esc(u.setor) : ""}</small></td>
+        <td><b>${esc(u.nome)}</b><br><small style="color:var(--muted)">${esc(u.email)}${u.setor ? "<br>" + esc(u.setor) : ""}</small></td>
         <td><input class="ent" type="email" name="gestor_email" list="emails" aria-label="Gestor de ${esc(u.nome)}" value="${esc(u.gestor_email || "")}"></td>
         <td><input class="ent" type="email" name="gerente_email" list="emails" aria-label="Gerente de ${esc(u.nome)}" value="${esc(u.gerente_email || "")}"></td>
         <td>${EQUIPES.map(e => `<label class="chk"><input type="checkbox" name="eq" value="${e}" ${u.equipes.includes(e) ? "checked" : ""}>${nomeEquipe(e)}</label>`).join("")}</td>
@@ -1091,7 +972,7 @@ async function admUsuarios() {
   $("#uSemGestor").onchange = carregar; $("#uInativos").onchange = carregar;
   $("#bSync").onclick = ev => comBotao(ev.currentTarget, async () => {
     const r = await api("/api/admin/sync-ad", { method: "POST" });
-    toast(`AD: ${r.ad} ativos · ${r.novos} novos · ${r.inativados} inativados`);
+    toast(`AD: ${r.ad} ativos, ${r.novos} novos, ${r.inativados} inativados`);
     $("#emails").innerHTML = ""; await carregar();
   });
   $("#bImport").onclick = () => $("#arqCsv").click();
@@ -1121,7 +1002,7 @@ async function admCategorias() {
   $("#admin").innerHTML = aviso("info", "As etapas marcadas definem o fluxo de cada serviço. A Gerência também entra quando o <b>tipo</b> estiver marcado como “pede gerência” (Aquisição / Nova instalação).") +
     categorias.map(c => `
     <form class="card cat-adm" data-cat="${c.id}" style="margin-bottom:16px">
-      <div class="resumo-servico"><span class="ico">${ic(iconeCategoria(c.nome))}</span>
+      <div class="resumo-servico">${ic(iconeCategoria(c.nome))}
         <span style="flex:1"><b>${esc(c.nome)}</b><small>${c.ativa ? "Aparece no catálogo" : "Inativa — não aparece no catálogo"}</small></span></div>
       <div class="card-pad">
         <div class="grade4">
@@ -1140,9 +1021,9 @@ async function admCategorias() {
           ${campo("copia_email", "Cópia em todos os avisos", c.copia_email)}
           ${campo("ordem", "Ordem no catálogo", c.ordem, "number")}
         </div>
-        ${c.subcategorias.length ? `<div class="rot" style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">Tipos</div>
+        ${c.subcategorias.length ? `<div class="rot" style="font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:6px">Tipos</div>
         <div class="card tabela" style="margin-bottom:16px"><table class="adm"><tbody>${c.subcategorias.map(s => `
-          <tr data-sub="${esc(s.id)}"><td style="width:70px;color:var(--text-muted)">${esc(s.id)}</td>
+          <tr data-sub="${esc(s.id)}"><td style="width:70px;color:var(--muted)">${esc(s.id)}</td>
             <td><input class="ent" type="text" name="sub_nome" aria-label="Nome do tipo ${esc(s.id)}" value="${esc(s.nome)}"></td>
             <td>${chk("sub_ger", s.aprov_gerencia, "Pede gerência")}${chk("sub_ativa", s.ativa, "Ativo")}</td></tr>`).join("")}
         </tbody></table></div>` : ""}
@@ -1208,8 +1089,8 @@ async function admEmails() {
     const regs = await api("/api/admin/notificacoes" + ($("#soFalhas").checked ? "?falhas=true" : ""));
     $("#tbE").innerHTML = regs.length ? regs.map(r => `<tr>
       <td>${esc(r.data)}</td><td><a href="#/chamado/${r.chamado_id}">${esc(r.protocolo)}</a></td><td>${esc(r.tipo)}</td>
-      <td>${esc(r.para)}${r.cc ? `<br><small style="color:var(--text-muted)">cc: ${esc(r.cc)}</small>` : ""}</td>
-      <td>${r.ok ? '<span class="tag st-ok">Enviado</span>' : `<span class="tag" style="color:var(--danger);background:var(--danger-bg);border-color:var(--danger-border)">Falhou</span><br><small style="color:var(--text-muted)">${esc(r.erro)}</small>`}</td>
+      <td>${esc(r.para)}${r.cc ? `<br><small style="color:var(--muted)">cc: ${esc(r.cc)}</small>` : ""}</td>
+      <td>${r.ok ? '<span class="tag st-ok">Enviado</span>' : `<span class="tag" style="color:var(--err);background:var(--err-bg);border-color:var(--err-line)">Falhou</span><br><small style="color:var(--muted)">${esc(r.erro)}</small>`}</td>
       <td>${r.ok ? "" : `<button type="button" class="btn sec pq" data-reenviar="${r.chamado_id}">Reenviar</button>`}</td></tr>`).join("")
       : `<tr><td colspan="6"><div class="vazio"><b>Nenhum registro</b></div></td></tr>`;
     $$("#tbE [data-reenviar]").forEach(b => b.onclick = () => comBotao(b, async () => {
