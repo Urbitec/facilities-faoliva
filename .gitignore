@@ -6,3 +6,5 @@ uploads/
 *.db
 .pytest_cache/
 backups/
+teste_local.db
+uploads_teste/

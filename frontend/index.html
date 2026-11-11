@@ -225,6 +225,18 @@ function telaLogin() {
     } finally { btn.disabled = false; }
   };
   $("#fLogin [name=usuario]").focus();
+  fetch("/api/modo").then(r => r.json()).then(m => {
+    if (!m.dev) return;
+    const box = document.createElement("div");
+    box.innerHTML = `<div class="aviso info" style="margin-top:16px"><b>Modo de teste</b> — entre como:</div>
+      <div class="acoes">${m.usuarios.map(u => `<button type="button" class="btn sec pq" data-demo="${esc(u.email)}">${esc(u.nome)}</button>`).join("")}</div>`;
+    $(".login").appendChild(box);
+    box.querySelectorAll("[data-demo]").forEach(b => b.onclick = () => {
+      $("#fLogin [name=usuario]").value = b.dataset.demo;
+      $("#fLogin [name=senha]").value = "teste";
+      $("#fLogin").requestSubmit();
+    });
+  }).catch(() => {});
 }
 
 async function sair() {

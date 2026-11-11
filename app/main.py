@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
 from . import seed
+from .config import get_settings
 from .db import Base, SessionLocal, engine
 from .routes_admin import router as admin_router
 from .routes_auth import router as auth_router
@@ -23,6 +24,8 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         seed.popular(db)
+        if get_settings().AUTH_MODE == "dev":
+            seed.popular_demo(db)
     finally:
         db.close()
     yield
@@ -37,6 +40,14 @@ app.include_router(admin_router)
 @app.get("/api/health")
 def health():
     return {"ok": True}
+
+
+@app.get("/api/modo")
+def modo():
+    """No modo de teste a tela de login mostra os usuários de exemplo."""
+    if get_settings().AUTH_MODE != "dev":
+        return {"dev": False}
+    return {"dev": True, "usuarios": [{"email": u[0], "nome": u[1]} for u in seed.USUARIOS_DEMO]}
 
 
 @app.get("/", response_class=HTMLResponse)

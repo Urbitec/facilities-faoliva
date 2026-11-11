@@ -49,6 +49,29 @@ CONFIGS = {
 }
 
 
+USUARIOS_DEMO = [
+    # e-mail, nome, setor, gestor, gerente, equipes, admin
+    ("colaborador@teste.com", "Colaborador (solicitante)", "Obras", "gestor@teste.com", "gerente@teste.com", "", False),
+    ("gestor@teste.com", "Gestor", "Obras", None, None, "", False),
+    ("gerente@teste.com", "Gerente", "Diretoria", None, None, "", False),
+    ("sst@teste.com", "SST", "Segurança do Trabalho", None, None, "SST", False),
+    ("geriel@teste.com", "Geriel (Manutenção)", "Manutenção", None, None, "Manutencao", False),
+    ("suprimentos@teste.com", "Suprimentos", "Suprimentos", None, None, "Suprimentos", False),
+    ("ti@teste.com", "TI", "TI", None, None, "TI", False),
+    ("admin@teste.com", "Admin", "TI", None, None, "TI", True),
+]
+
+
+def popular_demo(db: Session) -> None:
+    """Só para teste local (AUTH_MODE=dev): um usuário de cada papel."""
+    from .models import Usuario
+    for email, nome, setor, gest, ger, eq, adm in USUARIOS_DEMO:
+        if not db.query(Usuario).filter(Usuario.email == email).first():
+            db.add(Usuario(email=email, nome=nome, setor=setor, gestor_email=gest, gerente_email=ger,
+                           equipes=eq, admin=adm, ativo=True, manter=True))
+    db.commit()
+
+
 def popular(db: Session) -> None:
     cats = {c.nome: c for c in db.query(Categoria).all()}
     for (nome, ex, sst, gest, ger, man, eq, copia, aprov, execu, ordem) in CATEGORIAS:
