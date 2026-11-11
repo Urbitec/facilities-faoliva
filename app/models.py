@@ -51,6 +51,7 @@ class Categoria(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     nome: Mapped[str] = mapped_column(String(120), unique=True)
+    descricao: Mapped[str] = mapped_column(String(300), default="")   # frase do card do catálogo
     exemplos: Mapped[str] = mapped_column(String(300), default="")
     aprov_sst: Mapped[bool] = mapped_column(Boolean, default=False)
     aprov_gestor: Mapped[bool] = mapped_column(Boolean, default=False)

@@ -177,7 +177,7 @@ async def importar_usuarios(arquivo: UploadFile = File(...), _: Usuario = Depend
 
 def _c(c: Categoria) -> dict:
     return {
-        "id": c.id, "nome": c.nome, "exemplos": c.exemplos, "aprov_sst": c.aprov_sst,
+        "id": c.id, "nome": c.nome, "descricao": c.descricao, "exemplos": c.exemplos, "aprov_sst": c.aprov_sst,
         "aprov_gestor": c.aprov_gestor, "aprov_gerencia": c.aprov_gerencia,
         "aprov_manutencao": c.aprov_manutencao, "equipe_execucao": c.equipe_execucao,
         "copia_email": c.copia_email, "email_aprovacao": c.email_aprovacao,
@@ -195,6 +195,7 @@ def listar_categorias(_: Usuario = Depends(gestor), db: Session = Depends(get_db
 
 class CategoriaIn(BaseModel):
     nome: str | None = None
+    descricao: str | None = None
     exemplos: str | None = None
     aprov_sst: bool | None = None
     aprov_gestor: bool | None = None

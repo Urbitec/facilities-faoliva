@@ -43,6 +43,15 @@ SUBCATEGORIAS = [
     ("AC03", "Ar condicionado", "Aquisição", True),
 ]
 
+DESCRICOES = {
+    "Apoio de pé": "Peça um apoio de pé para o seu posto de trabalho.",
+    "Apoio de monitor": "Suporte ou ajuste de altura para o monitor.",
+    "Serviços de Escritório": "Conserto ou compra de mobília do escritório.",
+    "Manutenção Predial": "Reparos e novas instalações no prédio.",
+    "Ar condicionado": "Limpeza, manutenção ou compra de ar condicionado.",
+    "Limpeza e Organização": "Limpeza ou organização de um ambiente.",
+}
+
 CONFIGS = {
     "EMAIL_COPIA": "",   # cópia geral (aprovação, conclusão, reprovação)
     "EMAIL_SST": SST,    # quem é avisado quando a Manutenção recusa (terceiro)
@@ -77,7 +86,7 @@ def popular(db: Session) -> None:
     for (nome, ex, sst, gest, ger, man, eq, copia, aprov, execu, ordem) in CATEGORIAS:
         if nome in cats:
             continue
-        c = Categoria(nome=nome, exemplos=ex, aprov_sst=sst, aprov_gestor=gest, aprov_gerencia=ger,
+        c = Categoria(nome=nome, descricao=DESCRICOES.get(nome, ""), exemplos=ex, aprov_sst=sst, aprov_gestor=gest, aprov_gerencia=ger,
                       aprov_manutencao=man, equipe_execucao=eq, copia_email=copia,
                       email_aprovacao=aprov, email_executor=execu, ordem=ordem, ativa=True)
         db.add(c)

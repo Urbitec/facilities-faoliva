@@ -65,9 +65,12 @@ def categorias(u: Usuario = Depends(usuario_atual), db: Session = Depends(get_db
     for c in db.query(Categoria).filter(Categoria.ativa.is_(True)).order_by(Categoria.ordem).all():
         subs = [s for s in c.subcategorias if s.ativa]
         out.append({
-            "id": c.id, "nome": c.nome, "exemplos": c.exemplos,
+            "id": c.id, "nome": c.nome, "descricao": c.descricao, "exemplos": c.exemplos,
+            "precisa_sst": c.aprov_sst,
             "precisa_gestor": c.aprov_gestor,
             "precisa_gerencia": c.aprov_gerencia,
+            "precisa_manutencao": c.aprov_manutencao,
+            "equipe_execucao": c.equipe_execucao,
             "subcategorias": [{"id": s.id, "nome": s.nome, "precisa_gerencia": s.aprov_gerencia} for s in subs],
         })
     return {"categorias": out, "quantidades": list(QUANTIDADES),
