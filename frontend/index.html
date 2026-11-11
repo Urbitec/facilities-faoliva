@@ -249,7 +249,17 @@ async function atualizarEu() {
 }
 
 async function iniciar() {
-  try { await atualizarEu(); } catch (_) { return; }
+  try { await atualizarEu(); } catch (e) {
+    if (e.message === "Faça login.") return;          // a tela de login já foi mostrada
+    const arquivo = location.protocol === "file:";
+    $("#app").innerHTML = `<div class="cartao" style="max-width:520px;margin:8vh auto">
+      <h1>Não foi possível carregar</h1>
+      <div class="aviso erro">${arquivo
+        ? "Este arquivo não abre direto pelo navegador. Ele precisa ser aberto pelo endereço do sistema (ex.: http://10.15.1.27:8040), com o serviço rodando."
+        : "O servidor não respondeu: " + esc(e.message === "Failed to fetch" ? "sem conexão com a API" : e.message)}</div>
+      <button class="btn" onclick="location.reload()">Tentar de novo</button></div>`;
+    return;
+  }
   $("#topo").hidden = false;
   rotear();
 }
