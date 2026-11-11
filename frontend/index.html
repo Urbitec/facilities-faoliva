@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D1003F">
+<title>Chamados Facilities | FA Oliva</title>
+<style>
+  :root {
+    --cor: #D1003F; --cor-escura: #A80033; --cor-clara: #FDECEF;
+    --texto: #222; --suave: #666; --borda: #e3e3e3; --fundo: #f5f5f6; --branco: #fff;
+    --ok: #2E7D32; --ok-claro: #E8F5E9; --alerta: #B26A00; --alerta-claro: #FFF4E0;
+    --info: #1F5FA8; --info-claro: #E8F0FB; --cinza-claro: #eeeeee;
+    --raio: 8px; --sombra: 0 1px 3px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fundo); color: var(--texto);
+    font: 15px/1.5 Arial, Helvetica, sans-serif; -webkit-text-size-adjust: 100%; }
+  a { color: var(--cor); }
+  button, input, select, textarea { font: inherit; }
+  [hidden] { display: none !important; }
+
+  /* Topo */
+  header { background: var(--branco); border-bottom: 3px solid var(--cor); position: sticky; top: 0; z-index: 10; }
+  .topo { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+  .marca { font-weight: bold; font-size: 18px; color: var(--cor); white-space: nowrap; }
+  .marca span { color: var(--texto); font-weight: normal; }
+  .usuario { margin-left: auto; font-size: 13px; color: var(--suave); text-align: right; line-height: 1.3; }
+  .usuario button { background: none; border: 0; color: var(--cor); cursor: pointer; padding: 0; font-size: 13px; }
+  nav { max-width: 1100px; margin: 0 auto; display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { padding: 9px 12px; text-decoration: none; color: var(--suave); border-bottom: 3px solid transparent;
+    margin-bottom: -3px; white-space: nowrap; font-weight: bold; font-size: 14px; }
+  nav a.ativo { color: var(--cor); border-bottom-color: var(--cor); }
+  .contador { background: var(--cor); color: #fff; border-radius: 10px; padding: 0 7px; font-size: 12px; margin-left: 4px; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; padding-bottom: 60px; }
+  h1 { font-size: 20px; margin: 4px 0 16px; }
+  h2 { font-size: 16px; margin: 20px 0 10px; }
+
+  /* Componentes */
+  .cartao { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio);
+    box-shadow: var(--sombra); padding: 16px; margin-bottom: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 6px;
+    padding: 9px 16px; border: 1px solid var(--cor); background: var(--cor); color: #fff; cursor: pointer;
+    font-weight: bold; text-decoration: none; min-height: 40px; }
+  .btn:hover { background: var(--cor-escura); }
+  .btn.sec { background: #fff; color: var(--cor); }
+  .btn.sec:hover { background: var(--cor-clara); }
+  .btn.cinza { background: #fff; color: var(--texto); border-color: var(--borda); }
+  .btn.verde { background: var(--ok); border-color: var(--ok); }
+  .btn.pq { padding: 5px 10px; min-height: 32px; font-size: 13px; }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  label.campo { display: block; margin-bottom: 14px; }
+  label.campo > span { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+  input[type=text], input[type=password], input[type=email], input[type=number], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--cor-clara); border-color: var(--cor); }
+  .ajuda { font-size: 12px; color: var(--suave); margin-top: 4px; }
+  .erro-campo { font-size: 13px; color: var(--cor); margin-top: 6px; }
+
+  .aviso { border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+  .aviso.erro { background: var(--cor-clara); color: var(--cor-escura); border-left: 4px solid var(--cor); }
+  .aviso.info { background: var(--info-claro); color: var(--info); border-left: 4px solid var(--info); }
+  .aviso.ok { background: var(--ok-claro); color: var(--ok); border-left: 4px solid var(--ok); }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: bold; border-radius: 12px; padding: 2px 10px; white-space: nowrap; }
+  .st-aguardando { background: var(--alerta-claro); color: var(--alerta); }
+  .st-execucao { background: var(--info-claro); color: var(--info); }
+  .st-concluido { background: var(--ok-claro); color: var(--ok); }
+  .st-cancelado { background: var(--cinza-claro); color: var(--suave); }
+
+  /* Lista */
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filtros input, .filtros select { width: auto; flex: 1 1 160px; }
+  .lista { display: grid; gap: 10px; }
+  .item { display: block; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio);
+    padding: 12px 14px; text-decoration: none; color: inherit; box-shadow: var(--sombra); }
+  .item:hover { border-color: var(--cor); }
+  .item .linha1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .item .prot { font-weight: bold; }
+  .item .cat { margin: 4px 0 2px; }
+  .item .meta { font-size: 13px; color: var(--suave); }
+  .vazio { text-align: center; color: var(--suave); padding: 40px 10px; }
+
+  /* Detalhe */
+  .cab-detalhe { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .etapas { display: flex; gap: 0; margin: 14px 0 4px; overflow-x: auto; }
+  .etapa { flex: 1; min-width: 80px; text-align: center; font-size: 12px; color: var(--suave); position: relative; padding-top: 22px; }
+  .etapa::before { content: ""; position: absolute; top: 6px; left: 50%; width: 12px; height: 12px; margin-left: -6px;
+    border-radius: 50%; background: #ccc; z-index: 1; }
+  .etapa::after { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: #ddd; }
+  .etapa:first-child::after { display: none; }
+  .etapa.feito { color: var(--ok); } .etapa.feito::before { background: var(--ok); } .etapa.feito::after { background: var(--ok); }
+  .etapa.atual { color: var(--cor); font-weight: bold; } .etapa.atual::before { background: var(--cor); box-shadow: 0 0 0 4px var(--cor-clara); }
+  .etapa.atual::after { background: var(--ok); }
+  table.dados { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.dados td { padding: 8px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  table.dados td:first-child { color: var(--suave); width: 150px; }
+  .foto { max-width: 100%; max-height: 360px; border-radius: 6px; border: 1px solid var(--borda); cursor: zoom-in; }
+  .hist { list-style: none; margin: 0; padding: 0; }
+  .hist li { padding: 8px 0; border-bottom: 1px solid var(--borda); font-size: 14px; }
+  .hist li:last-child { border: 0; }
+  .hist .quando { color: var(--suave); font-size: 12px; }
+
+  /* Modal */
+  .fundo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-end;
+    justify-content: center; z-index: 50; }
+  .modal { background: #fff; width: 100%; max-width: 480px; border-radius: 12px 12px 0 0; padding: 20px;
+    max-height: 90vh; overflow-y: auto; }
+  @media (min-width: 600px) { .fundo-modal { align-items: center; } .modal { border-radius: 12px; } }
+  .modal h3 { margin: 0 0 12px; }
+  .estrelas { display: flex; gap: 6px; font-size: 32px; margin-bottom: 12px; }
+  .estrelas button { background: none; border: 0; cursor: pointer; color: #ccc; padding: 0 2px; }
+  .estrelas button.on { color: #F2B100; }
+
+  /* Login */
+  .login { max-width: 380px; margin: 8vh auto; }
+  .login .marca { text-align: center; font-size: 24px; margin-bottom: 4px; }
+  .login p { text-align: center; color: var(--suave); margin-top: 0; }
+
+  /* Admin */
+  .abas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .abas button { border: 1px solid var(--borda); background: #fff; border-radius: 16px; padding: 6px 14px; cursor: pointer; }
+  .abas button.ativo { background: var(--cor); border-color: var(--cor); color: #fff; }
+  .tabela-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); }
+  table.adm { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.adm th { text-align: left; background: #fafafa; padding: 8px; border-bottom: 1px solid var(--borda); white-space: nowrap; }
+  table.adm td { padding: 6px 8px; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+  table.adm input[type=text], table.adm input[type=email] { padding: 6px 8px; min-width: 190px; }
+  table.adm tr.inativo { opacity: .55; }
+  .chk { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; white-space: nowrap; font-size: 13px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 14px; }
+
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #222; color: #fff;
+    padding: 10px 18px; border-radius: 20px; font-size: 14px; z-index: 100; max-width: 90vw; text-align: center; }
+  .toast.erro { background: var(--cor-escura); }
+  .carregando { text-align: center; padding: 40px; color: var(--suave); }
+</style>
+</head>
+<body>
+
+<header id="topo" hidden>
+  <div class="topo">
+    <div class="marca">FA Oliva <span>| Chamados</span></div>
+    <div class="usuario"><div id="nomeUsuario"></div><button type="button" onclick="sair()">Sair</button></div>
+  </div>
+  <nav id="menu"></nav>
+</header>
+
+<main id="app"><div class="carregando">Carregando…</div></main>
+
+<script>
+"use strict";
+/* ========================================================== utilitários */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let EU = null;
+
+async function api(url, opcoes = {}) {
+  const o = { headers: {}, ...opcoes };
+  if (o.json !== undefined) { o.body = JSON.stringify(o.json); o.headers["Content-Type"] = "application/json"; delete o.json; }
+  const r = await fetch(url, o);
+  if (r.status === 401 && !url.endsWith("/api/login")) { EU = null; telaLogin(); throw new Error("Faça login."); }
+  let dados = null;
+  try { dados = await r.json(); } catch (_) { /* sem corpo */ }
+  if (!r.ok) {
+    let msg = dados && dados.detail;
+    if (Array.isArray(msg)) msg = "Preencha os campos obrigatórios.";
+    throw new Error(msg || `Erro ${r.status}`);
+  }
+  return dados;
+}
+
+function toast(msg, erro = false) {
+  const t = document.createElement("div");
+  t.className = "toast" + (erro ? " erro" : "");
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), erro ? 5000 : 2800);
+}
+
+function classeStatus(s) {
+  if (s.startsWith("Aguardando")) return "st-aguardando";
+  if (s === "Em execução") return "st-execucao";
+  if (s === "Concluído") return "st-concluido";
+  return "st-cancelado";
+}
+const badge = (s, terceiro) => `<span class="badge ${classeStatus(s)}">${esc(s)}${terceiro && s === "Em execução" ? " (terceiro)" : ""}</span>`;
+
+async function comBotao(btn, fn) {
+  btn.disabled = true;
+  try { await fn(); } catch (e) { toast(e.message, true); } finally { btn.disabled = false; }
+}
+
+/* ========================================================== login e menu */
+function telaLogin() {
+  $("#topo").hidden = true;
+  $("#app").innerHTML = `
+    <div class="login cartao">
+      <div class="marca">FA Oliva <span>| Chamados</span></div>
+      <p>Entre com o mesmo usuário e senha do computador.</p>
+      <div id="erroLogin"></div>
+      <form id="fLogin">
+        <label class="campo"><span>Usuário</span>
+          <input type="text" name="usuario" autocomplete="username" autocapitalize="none" placeholder="nome.sobrenome" required></label>
+        <label class="campo"><span>Senha</span>
+          <input type="password" name="senha" autocomplete="current-password" required></label>
+        <button class="btn" style="width:100%">Entrar</button>
+      </form>
+    </div>`;
+  $("#fLogin").onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = ev.target.querySelector("button");
+    const f = new FormData(ev.target);
+    btn.disabled = true;
+    try {
+      await api("/api/login", { method: "POST", json: { usuario: f.get("usuario"), senha: f.get("senha") } });
+      await iniciar();
+    } catch (e) {
+      $("#erroLogin").innerHTML = `<div class="aviso erro">${esc(e.message)}</div>`;
+    } finally { btn.disabled = false; }
+  };
+  $("#fLogin [name=usuario]").focus();
+}
+
+async function sair() {
+  await api("/api/logout", { method: "POST" }).catch(() => {});
+  EU = null; location.hash = ""; telaLogin();
+}
+
+function montarMenu() {
+  const itens = [["#/meus", "Meus chamados"], ["#/novo", "Abrir chamado"]];
+  if (EU.pendencias > 0 || EU.pode_painel || EU.admin) itens.push(["#/pendencias", "Pendências", EU.pendencias]);
+  if (EU.pode_painel) itens.push(["#/painel", "Painel"], ["#/todos", "Todos"]);
+  if (EU.pode_admin) itens.push(["#/admin", "Administração"]);
+  const atual = "#/" + (location.hash.split("/")[1] || "meus");
+  $("#menu").innerHTML = itens.map(([h, t, n]) =>
+    `<a href="${h}" class="${h === atual ? "ativo" : ""}">${t}${n ? `<span class="contador">${n}</span>` : ""}</a>`).join("");
+}
+
+async function atualizarEu() {
+  EU = await api("/api/me");
+  $("#nomeUsuario").textContent = EU.nome || EU.email;
+  montarMenu();
+}
+
+async function iniciar() {
+  try { await atualizarEu(); } catch (_) { return; }
+  $("#topo").hidden = false;
+  rotear();
+}
+
+/* ========================================================== rotas */
+window.addEventListener("hashchange", () => { if (EU) rotear(); });
+
+async function rotear() {
+  const partes = location.hash.replace(/^#\/?/, "").split("/");
+  montarMenu();
+  const app = $("#app");
+  app.innerHTML = `<div class="carregando">Carregando…</div>`;
+  window.scrollTo(0, 0);
+  try {
+    switch (partes[0] || "meus") {
+      case "meus": return await telaLista("meus", "Meus chamados");
+      case "pendencias": return await telaLista("pendencias", "Aguardando você");
+      case "painel": return await telaLista("painel", "Chamados em aberto");
+      case "todos": return await telaLista("todos", "Todos os chamados");
+      case "novo": return await telaNovo();
+      case "chamado": return await telaDetalhe(partes[1], partes[2] === "avaliar");
+      case "admin": return await telaAdmin(partes[1] || "usuarios");
+      default: location.hash = "#/meus";
+    }
+  } catch (e) {
+    if (EU) app.innerHTML = `<div class="aviso erro">${esc(e.message)}</div>`;
+  }
+}
+
+/* ========================================================== listas */
+let CATS_CACHE = null;
+async function categoriasForm() {
+  if (!CATS_CACHE) CATS_CACHE = await api("/api/categorias");
+  return CATS_CACHE;
+}
+
+async function telaLista(escopo, titulo) {
+  const app = $("#app");
+  const comFiltro = escopo === "todos" || escopo === "painel";
+  const cats = comFiltro ? (await categoriasForm()).categorias : [];
+  app.innerHTML = `
+    <h1>${titulo}</h1>
+    ${comFiltro ? `<div class="filtros">
+      <input type="text" id="fq" placeholder="Buscar protocolo, local, descrição…">
+      <select id="fcat"><option value="">Todas as categorias</option>${cats.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join("")}</select>
+      ${escopo === "todos" ? `<select id="fst"><option value="">Todos os status</option>${
+        ["Aguardando SST", "Aguardando Gestor", "Aguardando Gerência", "Aguardando Manutenção", "Em execução", "Concluído", "Cancelado"]
+          .map(s => `<option>${s}</option>`).join("")}</select>` : ""}
+    </div>` : ""}
+    <div id="lista" class="lista"><div class="carregando">Carregando…</div></div>`;
+
+  const carregar = async () => {
+    const p = new URLSearchParams({ escopo });
+    if (comFiltro) {
+      if ($("#fq").value.trim()) p.set("q", $("#fq").value.trim());
+      if ($("#fcat").value) p.set("categoria", $("#fcat").value);
+      if ($("#fst") && $("#fst").value) p.set("status", $("#fst").value);
+    }
+    const itens = await api("/api/chamados?" + p);
+    $("#lista").innerHTML = itens.length ? itens.map(c => `
+      <a class="item" href="#/chamado/${c.id}">
+        <div class="linha1"><span class="prot">${esc(c.protocolo)}</span>${badge(c.status, c.terceiro)}</div>
+        <div class="cat">${esc(c.categoria)}${c.subcategoria ? " › " + esc(c.subcategoria) : ""}</div>
+        <div class="meta">${esc(c.local)} · ${esc(c.abertura)}${escopo !== "meus" ? " · " + esc(c.solicitante) : ""}</div>
+      </a>`).join("")
+      : `<div class="vazio">${escopo === "meus" ? 'Você ainda não abriu chamados. <a href="#/novo">Abrir um chamado</a>'
+          : escopo === "pendencias" ? "Nada aguardando você. 👍" : "Nenhum chamado encontrado."}</div>`;
+  };
+  if (comFiltro) {
+    let t; $("#fq").oninput = () => { clearTimeout(t); t = setTimeout(carregar, 300); };
+    $("#fcat").onchange = carregar;
+    if ($("#fst")) $("#fst").onchange = carregar;
+  }
+  await carregar();
+}
+
+/* ========================================================== novo chamado */
+async function reduzirFoto(arquivo, max = 1600, qualidade = 0.82) {
+  if (!arquivo || !arquivo.type.startsWith("image/")) return arquivo;
+  try {
+    const bmp = await createImageBitmap(arquivo, { imageOrientation: "from-image" });
+    const escala = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(bmp.width * escala); cv.height = Math.round(bmp.height * escala);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(res => cv.toBlob(res, "image/jpeg", qualidade));
+    return blob ? new File([blob], "foto.jpg", { type: "image/jpeg" }) : arquivo;
+  } catch (_) { return arquivo; }
+}
+
+async function telaNovo() {
+  CATS_CACHE = null;
+  const dados = await categoriasForm();
+  const app = $("#app");
+  app.innerHTML = `
+    <h1>Abrir chamado</h1>
+    <form id="fNovo" class="cartao">
+      <label class="campo"><span>Categoria *</span>
+        <select name="categoria_id" required><option value="">Escolha…</option>
+          ${dados.categorias.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join("")}</select>
+        <div class="ajuda" id="exemplos"></div></label>
+      <label class="campo" id="campoSub" hidden><span>Tipo *</span><select name="subcategoria_id"></select></label>
+      <div id="avisoCadastro"></div>
+      <label class="campo"><span>Local *</span>
+        <input type="text" name="local" maxlength="300" placeholder="Ex.: 2º andar, sala de reunião" required></label>
+      <label class="campo"><span>Descrição *</span>
+        <textarea name="descricao" placeholder="Descreva o que precisa" required></textarea></label>
+      <label class="campo"><span>Quantidade</span>
+        <select name="quantidade">${dados.quantidades.map(q => `<option>${q}</option>`).join("")}</select>
+        <div class="ajuda">Se o pedido for de itens (cadeiras, persianas…), informe quantos.</div></label>
+      <label class="campo"><span>Foto (opcional)</span>
+        <input type="file" name="foto" accept="image/*"></label>
+      <div id="erroNovo"></div>
+      <div class="acoes"><button class="btn">Abrir chamado</button><a class="btn cinza" href="#/meus">Cancelar</a></div>
+    </form>`;
+
+  const f = $("#fNovo");
+  const cat = () => dados.categorias.find(c => String(c.id) === f.categoria_id.value);
+  const verificar = () => {
+    const c = cat();
+    $("#avisoCadastro").innerHTML = "";
+    if (!c) return true;
+    const sub = c.subcategorias.find(s => s.id === f.subcategoria_id.value);
+    const faltando = [];
+    if (c.precisa_gestor && !dados.tem_gestor) faltando.push("gestor");
+    if ((c.precisa_gerencia || (sub && sub.precisa_gerencia)) && !dados.tem_gerente) faltando.push("gerente");
+    if (faltando.length) {
+      $("#avisoCadastro").innerHTML = `<div class="aviso erro">Seu cadastro está sem ${faltando.join(" e ")} definido. Procure o TI para regularizar antes de abrir este tipo de chamado.</div>`;
+      return false;
+    }
+    return true;
+  };
+  f.categoria_id.onchange = () => {
+    const c = cat();
+    $("#exemplos").textContent = c && c.exemplos ? c.exemplos : "";
+    const subs = c ? c.subcategorias : [];
+    $("#campoSub").hidden = !subs.length;
+    f.subcategoria_id.required = !!subs.length;
+    f.subcategoria_id.innerHTML = `<option value="">Escolha…</option>` + subs.map(s => `<option value="${s.id}">${esc(s.nome)}</option>`).join("");
+    verificar();
+  };
+  f.subcategoria_id.onchange = verificar;
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    if (!verificar()) return;
+    const btn = f.querySelector("button");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const fd = new FormData(f);
+      const arq = f.foto.files[0];
+      fd.delete("foto");
+      if (arq) fd.append("foto", await reduzirFoto(arq));
+      const r = await api("/api/chamados", { method: "POST", body: fd });
+      toast(`Chamado ${r.protocolo} aberto!`);
+      location.hash = `#/chamado/${r.id}`;
+      atualizarEu().catch(() => {});
+    } catch (e) {
+      $("#erroNovo").innerHTML = `<div class="aviso erro">${esc(e.message)}</div>`;
+      btn.disabled = false; btn.textContent = "Abrir chamado";
+    }
+  };
+}
+
+/* ========================================================== detalhe */
+const ROTULO_ACAO = {
+  aprovar: ["Aprovar", "btn verde"], reprovar: ["Reprovar", "btn sec"],
+  aceitar: ["Aceitar", "btn verde"], recusar: ["Recusar", "btn sec"],
+  concluir: ["Concluir", "btn verde"], cancelar: ["Cancelar chamado", "btn cinza"],
+  avaliar: ["Avaliar atendimento", "btn"],
+};
+
+async function telaDetalhe(id, abrirAvaliacao) {
+  const c = await api(`/api/chamados/${encodeURIComponent(id)}`);
+  const linhas = [
+    ["Categoria", c.categoria + (c.subcategoria ? " › " + c.subcategoria : "")],
+    ["Solicitante", c.solicitante],
+    ["Aberto em", c.abertura],
+    ["Local", c.local],
+    ["Quantidade", c.quantidade !== "N/A" ? c.quantidade : ""],
+    ["Descrição", c.descricao],
+    ["Gestor", c.gestor], ["Gerente", c.gerente],
+    ["Execução", c.status === "Em execução" || c.status === "Concluído" ? nomeEquipe(c.equipe_execucao) + (c.terceiro ? " (terceiro)" : "") : ""],
+    ["Concluído por", c.concluido_por], ["Observação da execução", c.obs_execucao],
+    ["Fechado em", c.fechamento],
+    [c.status === "Cancelado" ? "Cancelado por" : "", c.cancelado_por], ["Motivo", c.motivo],
+    ["Avaliação", c.avaliacao_nota ? "★".repeat(c.avaliacao_nota) + "☆".repeat(5 - c.avaliacao_nota) + (c.avaliacao_comentario ? " — " + c.avaliacao_comentario : "") : ""],
+  ].filter(([k, v]) => k && v);
+
+  $("#app").innerHTML = `
+    <div class="cartao">
+      <div class="cab-detalhe">
+        <div><h1 style="margin:0">${esc(c.protocolo)}</h1><div style="color:var(--suave)">${esc(c.categoria)}</div></div>
+        <div>${badge(c.status, c.terceiro)}</div>
+      </div>
+      ${c.status !== "Cancelado" ? `<div class="etapas">${c.etapas.map(e => `<div class="etapa ${e.estado}">${esc(e.nome)}</div>`).join("")}</div>` : ""}
+      ${c.acoes.length ? `<div class="acoes" style="margin-top:14px">${c.acoes.map(a =>
+        `<button type="button" class="${ROTULO_ACAO[a][1]}" data-acao="${a}">${ROTULO_ACAO[a][0]}</button>`).join("")}</div>` : ""}
+    </div>
+    <div class="cartao">
+      <table class="dados">${linhas.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>
+      ${c.foto ? `<div style="margin-top:12px"><a href="${c.foto}" target="_blank"><img class="foto" src="${c.foto}" alt="Foto do chamado"></a></div>` : ""}
+    </div>
+    <div class="cartao"><h2 style="margin-top:0">Histórico</h2>
+      <ul class="hist">${c.historico.map(h => `<li><div class="quando">${esc(h.data)} · ${esc(h.etapa)}</div>
+        <b>${esc(h.acao)}</b> por ${esc(h.usuario)}${h.observacao ? `<div>${esc(h.observacao)}</div>` : ""}</li>`).join("")}</ul>
+    </div>
+    <a href="javascript:history.back()" class="btn cinza">Voltar</a>`;
+
+  document.querySelectorAll("[data-acao]").forEach(b => b.onclick = () => dialogoAcao(c, b.dataset.acao));
+  if (abrirAvaliacao && c.acoes.includes("avaliar")) dialogoAcao(c, "avaliar");
+}
+
+function dialogoAcao(c, acao) {
+  const cfg = {
+    aprovar: { titulo: "Aprovar chamado", texto: "Observação (opcional)", obrig: false, btn: "Aprovar" },
+    reprovar: { titulo: "Reprovar chamado", texto: "Motivo da reprovação *", obrig: true, btn: "Reprovar",
+      aviso: "O chamado será cancelado e o solicitante recebe o motivo por e-mail." },
+    aceitar: { titulo: "Aceitar chamado", texto: "Observação (opcional)", obrig: false, btn: "Aceitar",
+      aviso: "Sua equipe vai executar o serviço." },
+    recusar: { titulo: "Recusar chamado", texto: "Motivo (opcional)", obrig: false, btn: "Recusar",
+      aviso: "O chamado vai para o SST contratar um terceiro." },
+    concluir: { titulo: "Concluir chamado", texto: "O que foi feito (opcional)", obrig: false, btn: "Concluir" },
+    cancelar: { titulo: "Cancelar meu chamado", texto: "Motivo (opcional)", obrig: false, btn: "Cancelar chamado" },
+    avaliar: { titulo: "Avaliar atendimento", texto: "Comentário (opcional)", obrig: false, btn: "Enviar avaliação", nota: true },
+  }[acao];
+
+  const fundo = document.createElement("div");
+  fundo.className = "fundo-modal";
+  fundo.innerHTML = `
+    <form class="modal">
+      <h3>${cfg.titulo}</h3>
+      <div style="color:var(--suave);margin-bottom:10px">${esc(c.protocolo)} · ${esc(c.categoria)}</div>
+      ${cfg.aviso ? `<div class="aviso info">${cfg.aviso}</div>` : ""}
+      ${cfg.nota ? `<div class="estrelas">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}">★</button>`).join("")}</div>` : ""}
+      <label class="campo"><span>${cfg.texto}</span><textarea name="obs" ${cfg.obrig ? "required" : ""}></textarea></label>
+      <div class="erro-campo" id="erroModal"></div>
+      <div class="acoes"><button class="btn">${cfg.btn}</button><button type="button" class="btn cinza" data-fechar>Voltar</button></div>
+    </form>`;
+  document.body.appendChild(fundo);
+  const fechar = () => fundo.remove();
+  fundo.addEventListener("click", ev => { if (ev.target === fundo || ev.target.dataset.fechar !== undefined) fechar(); });
+  let nota = null;
+  fundo.querySelectorAll(".estrelas button").forEach(b => b.onclick = () => {
+    nota = +b.dataset.n;
+    fundo.querySelectorAll(".estrelas button").forEach(x => x.classList.toggle("on", +x.dataset.n <= nota));
+  });
+  const form = $("form", fundo);
+  form.obs.focus();
+  form.onsubmit = ev => {
+    ev.preventDefault();
+    if (cfg.nota && !nota) { $("#erroModal").textContent = "Escolha de 1 a 5 estrelas."; return; }
+    comBotao(form.querySelector("button"), async () => {
+      await api(`/api/chamados/${c.id}/acao`, { method: "POST", json: { acao, observacao: form.obs.value, nota } });
+      fechar();
+      toast("Feito!");
+      await atualizarEu().catch(() => {});
+      if (location.hash.endsWith("/avaliar")) location.hash = `#/chamado/${c.id}`; else telaDetalhe(c.id);
+    });
+  };
+}
+
+/* ========================================================== administração */
+async function telaAdmin(aba) {
+  const abas = [["usuarios", "Usuários"], ["categorias", "Categorias"], ["config", "E-mails de cópia"], ["emails", "Log de e-mails"]];
+  $("#app").innerHTML = `<h1>Administração</h1>
+    <div class="abas">${abas.map(([k, t]) => `<button type="button" class="${k === aba ? "ativo" : ""}" onclick="location.hash='#/admin/${k}'">${t}</button>`).join("")}</div>
+    <div id="admin"></div>`;
+  if (aba === "usuarios") return admUsuarios();
+  if (aba === "categorias") return admCategorias();
+  if (aba === "config") return admConfig();
+  if (aba === "emails") return admEmails();
+}
+
+const EQUIPES = ["SST", "TI", "Suprimentos", "Manutencao"];
+const nomeEquipe = e => e === "Manutencao" ? "Manutenção" : e;
+
+async function admUsuarios() {
+  const el = $("#admin");
+  el.innerHTML = `
+    <div class="filtros">
+      <input type="text" id="uq" placeholder="Buscar nome, e-mail ou setor">
+      <label class="chk"><input type="checkbox" id="uSemGestor"> Só sem gestor</label>
+      <label class="chk"><input type="checkbox" id="uInativos"> Mostrar inativos</label>
+    </div>
+    <div class="acoes" style="margin-bottom:12px">
+      <button type="button" class="btn sec pq" id="bSync">Sincronizar com o AD</button>
+      <button type="button" class="btn sec pq" id="bImport">Importar CSV do AppSheet</button>
+      <button type="button" class="btn sec pq" id="bNovo">Cadastrar terceiro</button>
+      <input type="file" id="arqCsv" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="aviso info">Usuários entram sozinhos no primeiro login (ou pelo "Sincronizar com o AD"). Aqui você define gestor, gerente e equipes. Quem sai do AD fica inativo, sem perder o histórico.</div>
+    <datalist id="emails"></datalist>
+    <div class="tabela-wrap"><table class="adm"><thead><tr>
+      <th>Nome / e-mail</th><th>Gestor</th><th>Gerente</th><th>Equipes</th><th>Outros</th><th></th></tr></thead>
+      <tbody id="tbU"><tr><td colspan="6" class="carregando">Carregando…</td></tr></tbody></table></div>`;
+
+  const carregar = async () => {
+    const p = new URLSearchParams();
+    if ($("#uq").value.trim()) p.set("q", $("#uq").value.trim());
+    if ($("#uSemGestor").checked) p.set("sem_gestor", "true");
+    if ($("#uInativos").checked) p.set("inativos", "true");
+    const us = await api("/api/admin/usuarios?" + p);
+    if (!$("#emails").children.length) {
+      const todos = await api("/api/admin/usuarios");
+      $("#emails").innerHTML = todos.map(u => `<option value="${esc(u.email)}">${esc(u.nome)}</option>`).join("");
+    }
+    $("#tbU").innerHTML = us.length ? us.map(u => `
+      <tr data-id="${u.id}" class="${u.ativo ? "" : "inativo"}">
+        <td><b>${esc(u.nome)}</b><br><span style="color:var(--suave)">${esc(u.email)}${u.setor ? " · " + esc(u.setor) : ""}</span></td>
+        <td><input type="email" name="gestor_email" list="emails" value="${esc(u.gestor_email || "")}"></td>
+        <td><input type="email" name="gerente_email" list="emails" value="${esc(u.gerente_email || "")}"></td>
+        <td>${EQUIPES.map(e => `<label class="chk"><input type="checkbox" name="eq" value="${e}" ${u.equipes.includes(e) ? "checked" : ""}>${nomeEquipe(e)}</label>`).join("")}</td>
+        <td><label class="chk"><input type="checkbox" name="admin" ${u.admin ? "checked" : ""} ${EU.admin ? "" : "disabled"}>Admin</label>
+            <label class="chk"><input type="checkbox" name="ativo" ${u.ativo ? "checked" : ""}>Ativo</label>
+            <label class="chk" title="Não inativar na sincronização com o AD"><input type="checkbox" name="manter" ${u.manter ? "checked" : ""}>Manter</label></td>
+        <td><button type="button" class="btn pq" data-salvar>Salvar</button></td>
+      </tr>`).join("") : `<tr><td colspan="6" class="vazio">Nenhum usuário.</td></tr>`;
+    $("#tbU").querySelectorAll("[data-salvar]").forEach(b => b.onclick = () => comBotao(b, async () => {
+      const tr = b.closest("tr");
+      const corpo = {
+        gestor_email: tr.querySelector("[name=gestor_email]").value,
+        gerente_email: tr.querySelector("[name=gerente_email]").value,
+        equipes: [...tr.querySelectorAll("[name=eq]:checked")].map(x => x.value),
+        ativo: tr.querySelector("[name=ativo]").checked,
+        manter: tr.querySelector("[name=manter]").checked,
+      };
+      if (EU.admin) corpo.admin = tr.querySelector("[name=admin]").checked;
+      await api(`/api/admin/usuarios/${tr.dataset.id}`, { method: "PATCH", json: corpo });
+      toast("Usuário salvo.");
+    }));
+  };
+  let t; $("#uq").oninput = () => { clearTimeout(t); t = setTimeout(carregar, 300); };
+  $("#uSemGestor").onchange = carregar; $("#uInativos").onchange = carregar;
+  $("#bSync").onclick = ev => comBotao(ev.target, async () => {
+    const r = await api("/api/admin/sync-ad", { method: "POST" });
+    toast(`AD: ${r.ad} ativos · ${r.novos} novos · ${r.inativados} inativados`);
+    $("#emails").innerHTML = ""; await carregar();
+  });
+  $("#bImport").onclick = () => $("#arqCsv").click();
+  $("#arqCsv").onchange = async () => {
+    const arq = $("#arqCsv").files[0]; if (!arq) return;
+    const fd = new FormData(); fd.append("arquivo", arq);
+    try {
+      const r = await api("/api/admin/importar-usuarios", { method: "POST", body: fd });
+      toast(`Importado: ${r.novos} novos, ${r.atualizados} atualizados`);
+      $("#emails").innerHTML = ""; await carregar();
+    } catch (e) { toast(e.message, true); }
+    $("#arqCsv").value = "";
+  };
+  $("#bNovo").onclick = () => {
+    const email = prompt("E-mail do terceiro:"); if (!email) return;
+    const nome = prompt("Nome:") || email;
+    api("/api/admin/usuarios", { method: "POST", json: { email, nome } })
+      .then(() => { toast("Cadastrado."); carregar(); }).catch(e => toast(e.message, true));
+  };
+  await carregar();
+}
+
+async function admCategorias() {
+  const el = $("#admin");
+  const { categorias, equipes } = await api("/api/admin/categorias");
+  const chk = (n, v, t) => `<label class="chk"><input type="checkbox" name="${n}" ${v ? "checked" : ""}>${t}</label>`;
+  el.innerHTML = `<div class="aviso info">As etapas marcadas definem o fluxo. A Gerência também entra quando o <b>tipo</b> estiver marcado como "pede gerência" (Aquisição / Nova instalação).</div>` +
+    categorias.map(c => `
+    <form class="cartao" data-cat="${c.id}">
+      <div class="grade">
+        <label class="campo"><span>Nome</span><input type="text" name="nome" value="${esc(c.nome)}"></label>
+        <label class="campo"><span>Exemplos (ajuda no formulário)</span><input type="text" name="exemplos" value="${esc(c.exemplos)}"></label>
+        <label class="campo"><span>Equipe que executa/conclui</span><select name="equipe_execucao">${equipes.map(e => `<option value="${e}" ${e === c.equipe_execucao ? "selected" : ""}>${nomeEquipe(e)}</option>`).join("")}</select></label>
+        <label class="campo"><span>Ordem</span><input type="number" name="ordem" value="${c.ordem}"></label>
+      </div>
+      <div style="margin-bottom:12px"><b style="font-size:13px">Etapas:</b>
+        ${chk("aprov_sst", c.aprov_sst, "SST")} ${chk("aprov_gestor", c.aprov_gestor, "Gestor")}
+        ${chk("aprov_gerencia", c.aprov_gerencia, "Gerência (sempre)")} ${chk("aprov_manutencao", c.aprov_manutencao, "Manutenção aceita/recusa")}
+        ${chk("ativa", c.ativa, "<b>Ativa</b>")}</div>
+      <div class="grade">
+        <label class="campo"><span>E-mail da aprovação SST</span><input type="text" name="email_aprovacao" value="${esc(c.email_aprovacao)}"></label>
+        <label class="campo"><span>E-mail(s) do executor / Manutenção</span><input type="text" name="email_executor" value="${esc(c.email_executor)}"></label>
+        <label class="campo"><span>Cópia em todos os avisos</span><input type="text" name="copia_email" value="${esc(c.copia_email)}"></label>
+      </div>
+      ${c.subcategorias.length ? `<b style="font-size:13px">Tipos</b>
+      <div class="tabela-wrap" style="margin:6px 0 12px"><table class="adm">${c.subcategorias.map(s => `
+        <tr data-sub="${s.id}"><td style="width:60px">${esc(s.id)}</td>
+          <td><input type="text" name="sub_nome" value="${esc(s.nome)}"></td>
+          <td>${chk("sub_ger", s.aprov_gerencia, "Pede gerência")}${chk("sub_ativa", s.ativa, "Ativo")}</td></tr>`).join("")}
+      </table></div>` : ""}
+      <div class="acoes"><button class="btn pq">Salvar categoria</button>
+        <button type="button" class="btn sec pq" data-novosub>Novo tipo</button></div>
+    </form>`).join("") +
+    `<button type="button" class="btn sec" id="bNovaCat">Nova categoria</button>`;
+
+  el.querySelectorAll("form[data-cat]").forEach(f => {
+    f.onsubmit = ev => {
+      ev.preventDefault();
+      comBotao(f.querySelector("button"), async () => {
+        const corpo = {};
+        ["nome", "exemplos", "equipe_execucao", "email_aprovacao", "email_executor", "copia_email"].forEach(n => corpo[n] = f[n].value);
+        corpo.ordem = +f.ordem.value || 0;
+        ["aprov_sst", "aprov_gestor", "aprov_gerencia", "aprov_manutencao", "ativa"].forEach(n => corpo[n] = f[n].checked);
+        await api(`/api/admin/categorias/${f.dataset.cat}`, { method: "PUT", json: corpo });
+        for (const tr of f.querySelectorAll("tr[data-sub]")) {
+          await api(`/api/admin/subcategorias/${encodeURIComponent(tr.dataset.sub)}`, { method: "PUT", json: {
+            nome: tr.querySelector("[name=sub_nome]").value,
+            aprov_gerencia: tr.querySelector("[name=sub_ger]").checked,
+            ativa: tr.querySelector("[name=sub_ativa]").checked } });
+        }
+        toast("Categoria salva."); CATS_CACHE = null;
+      });
+    };
+    f.querySelector("[data-novosub]").onclick = async () => {
+      const id = prompt("ID do novo tipo (ex.: MP09). Não reaproveite IDs antigos:"); if (!id) return;
+      const nome = prompt("Nome do tipo:"); if (!nome) return;
+      const ger = confirm("Esse tipo pede aprovação da Gerência? (OK = sim)");
+      try { await api("/api/admin/subcategorias", { method: "POST", json: { id, nome, categoria_id: +f.dataset.cat, aprov_gerencia: ger } });
+        toast("Tipo criado."); CATS_CACHE = null; admCategorias(); } catch (e) { toast(e.message, true); }
+    };
+  });
+  $("#bNovaCat").onclick = async () => {
+    const nome = prompt("Nome da nova categoria:"); if (!nome) return;
+    try { await api("/api/admin/categorias", { method: "POST", json: { nome, ordem: 99, ativa: false, equipe_execucao: "SST" } });
+      toast("Criada como inativa. Configure e marque Ativa."); admCategorias(); } catch (e) { toast(e.message, true); }
+  };
+}
+
+async function admConfig() {
+  const cfg = await api("/api/admin/config");
+  $("#admin").innerHTML = `
+    <form class="cartao" id="fCfg">
+      <label class="campo"><span>Cópia geral (EMAIL_COPIA)</span>
+        <input type="text" name="EMAIL_COPIA" value="${esc(cfg.EMAIL_COPIA || "")}">
+        <div class="ajuda">Recebe cópia dos avisos de aprovação/execução, conclusão e reprovação de todas as categorias. Vários separados por vírgula.</div></label>
+      <label class="campo"><span>SST para terceiros (EMAIL_SST)</span>
+        <input type="text" name="EMAIL_SST" value="${esc(cfg.EMAIL_SST || "")}">
+        <div class="ajuda">Avisado quando a Manutenção recusa um chamado (contratação de terceiro).</div></label>
+      <button class="btn">Salvar</button>
+    </form>`;
+  $("#fCfg").onsubmit = ev => {
+    ev.preventDefault();
+    comBotao(ev.target.querySelector("button"), async () => {
+      await api("/api/admin/config", { method: "PUT", json: { EMAIL_COPIA: ev.target.EMAIL_COPIA.value, EMAIL_SST: ev.target.EMAIL_SST.value } });
+      toast("Salvo.");
+    });
+  };
+}
+
+async function admEmails() {
+  const el = $("#admin");
+  el.innerHTML = `<div class="filtros"><label class="chk"><input type="checkbox" id="soFalhas"> Só falhas</label></div>
+    <div class="tabela-wrap"><table class="adm"><thead><tr><th>Data</th><th>Chamado</th><th>Tipo</th><th>Para / cópia</th><th>Resultado</th><th></th></tr></thead>
+    <tbody id="tbE"></tbody></table></div>`;
+  const carregar = async () => {
+    const regs = await api("/api/admin/notificacoes" + ($("#soFalhas").checked ? "?falhas=true" : ""));
+    $("#tbE").innerHTML = regs.length ? regs.map(r => `<tr>
+      <td>${esc(r.data)}</td><td><a href="#/chamado/${r.chamado_id}">${esc(r.protocolo)}</a></td><td>${esc(r.tipo)}</td>
+      <td>${esc(r.para)}${r.cc ? `<br><span style="color:var(--suave)">cc: ${esc(r.cc)}</span>` : ""}</td>
+      <td>${r.ok ? '<span class="badge st-concluido">Enviado</span>' : `<span class="badge st-cancelado" style="color:var(--cor)">Falhou</span><br><small>${esc(r.erro)}</small>`}</td>
+      <td>${r.ok ? "" : `<button type="button" class="btn sec pq" data-reenviar="${r.chamado_id}">Reenviar</button>`}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="vazio">Nenhum registro.</td></tr>`;
+    $("#tbE").querySelectorAll("[data-reenviar]").forEach(b => b.onclick = () => comBotao(b, async () => {
+      await api(`/api/admin/chamados/${b.dataset.reenviar}/reenviar`, { method: "POST" });
+      toast("Reenvio disparado."); setTimeout(carregar, 2500);
+    }));
+  };
+  $("#soFalhas").onchange = carregar;
+  await carregar();
+}
+
+/* ========================================================== início */
+iniciar().catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[Unit]
+Description=Chamados Facilities FA Oliva (FastAPI)
+After=network.target mariadb.service
+
+[Service]
+User=master
+Group=master
+WorkingDirectory=/opt/chamados-api
+ExecStart=/opt/chamados-api/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8040 --proxy-headers --forwarded-allow-ips="*"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
