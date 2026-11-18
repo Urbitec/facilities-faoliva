@@ -109,6 +109,7 @@ def test_reprovar_exige_motivo_e_cancela(como):
     assert agir(c, cid, "reprovar", "Não é prioridade").json()["status"] == "Cancelado"
     env = ultimo("CANCELADO")
     assert env["para"] == ["colab@faoliva.com.br"] and env["chamado"]["motivo"] == "Não é prioridade"
+    assert env["chamado"]["canceladoPeloSolicitante"] is False
     assert agir(c, cid, "aprovar").status_code == 403
 
 
@@ -148,6 +149,11 @@ def test_solicitante_cancela_antes_da_execucao(como):
     c = como("colab@faoliva.com.br")
     cid = abrir(c, "Manutenção Predial", "MP02").json()["id"]
     assert agir(c, cid, "cancelar", "Abri errado").json()["status"] == "Cancelado"
+    env = ultimo("CANCELADO")
+    assert env["para"] == ["colab@faoliva.com.br"]
+    assert "gestor@faoliva.com.br" in env["cc"]                 # estava com o gestor: ele fica sabendo
+    assert env["chamado"]["canceladoPeloSolicitante"] is True
+    assert env["chamado"]["motivo"] == "Cancelado pelo solicitante: Abri errado"
 
 
 def test_visibilidade_e_listas(como):

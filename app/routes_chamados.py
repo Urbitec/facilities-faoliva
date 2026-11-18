@@ -265,6 +265,7 @@ def executar(cid: str, dados: AcaoIn, background: BackgroundTasks,
     quando = agora()
     etapa = fluxo.NOME_ETAPA.get(ch.status, ch.status)
     emails: list[str] = []
+    cc_extra: list[str] = []
 
     def hist(acao_txt, texto=None):
         db.add(Historico(chamado_id=ch.id, data=quando, usuario_email=u.email, etapa=etapa,
@@ -294,9 +295,11 @@ def executar(cid: str, dados: AcaoIn, background: BackgroundTasks,
         ch.status, ch.obs_execucao, ch.concluido_por, ch.data_fechamento = CONCLUIDO, obs or None, u.email, quando
         emails = ["CONCLUIDO"]
     elif acao == "cancelar":
+        cc_extra = fluxo.emails_responsaveis(db, ch)     # quem estava com o chamado fica sabendo
         hist("Cancelado pelo solicitante", obs)
         ch.status, ch.cancelado_por, ch.data_fechamento = CANCELADO, u.email, quando
         ch.motivo_cancelamento = "Cancelado pelo solicitante" + (f": {obs}" if obs else "")
+        emails = ["CANCELADO"]
     elif acao == "avaliar":
         if not dados.nota or not 1 <= dados.nota <= 5:
             raise HTTPException(400, "Dê uma nota de 1 a 5.")
@@ -306,7 +309,7 @@ def executar(cid: str, dados: AcaoIn, background: BackgroundTasks,
 
     db.commit()
     if emails:
-        notificacao.disparar(db, ch, emails, background)
+        notificacao.disparar(db, ch, emails, background, cc_extra)
     return {"ok": True, "status": ch.status}
 
 

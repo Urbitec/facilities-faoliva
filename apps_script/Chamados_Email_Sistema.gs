@@ -1,6 +1,6 @@
 /**
  * =====================================================================
- *  Chamados Facilities | FA Oliva — E-mails do SISTEMA (FastAPI)
+ *  Chamados Facilities | F A Oliva — E-mails do SISTEMA (FastAPI)
  *  Mesmo padrão visual do script do AppSheet: logo inline, faixa #D1003F,
  *  container 720px Arial e rodapé "Mensagem automática".
  * =====================================================================
@@ -22,7 +22,7 @@
  */
 
 const CONFIG_EMAIL = {
-  remetente:   'Chamados Facilities | FA Oliva',
+  remetente:   'Chamados Facilities | F A Oliva',
   replyTo:     '',          // opcional (ex.: 'informatica@faoliva.com.br')
   corDestaque: '#D1003F',
   logoDrive:   'https://drive.google.com/file/d/1kUNmbtaWvld1dPr5T9PqoZFtiXpK52lg/view?usp=sharing',
@@ -156,6 +156,18 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
       };
 
     case 'CANCELADO':
+      if (ch.canceladoPeloSolicitante) {
+        return {
+          assunto: 'Chamado ' + ch.protocolo + ' cancelado',
+          conteudo:
+            titulo_('Chamado cancelado') +
+            paragrafo_('O chamado abaixo foi cancelado pelo solicitante, <b>' + esc_(ch.solicitanteNome) +
+                       '</b>. Não é necessária nenhuma ação.') +
+            destaque_('Motivo', ch.motivo || 'Cancelado pelo solicitante', '#FDECEF', CONFIG_EMAIL.corDestaque) +
+            tabelaDados_(dados) +
+            botoes_([['Ver chamado', linkChamado]]),
+        };
+      }
       return {
         assunto: 'Chamado ' + ch.protocolo + ' reprovado',
         conteudo:
@@ -174,12 +186,12 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
   }
 }
 
-/* ============================ Moldura padrão FA Oliva ============================ */
+/* ============================ Moldura padrão F A Oliva ============================ */
 
 function wrapper_(conteudoInterno, temLogo) {
   const cabecalho = temLogo
-    ? '<img src="cid:logoFaOliva" alt="FA Oliva" style="height:' + CONFIG_EMAIL.logoAltura + 'px;display:block;">'
-    : '<span style="font-size:20px;font-weight:bold;color:' + CONFIG_EMAIL.corDestaque + ';">FA Oliva</span>';
+    ? '<img src="cid:logoFaOliva" alt="F A Oliva" style="height:' + CONFIG_EMAIL.logoAltura + 'px;display:block;">'
+    : '<span style="font-size:20px;font-weight:bold;color:' + CONFIG_EMAIL.corDestaque + ';">F A Oliva</span>';
 
   return ''
     + '<div style="max-width:720px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#333333;font-size:14px;line-height:1.6;">'
@@ -318,4 +330,8 @@ function testeEnvio() {
                    linkChamado: 'https://facilities.faoliva.com.br/#/chamado/teste',
                    linkAvaliar: 'https://facilities.faoliva.com.br/#/chamado/teste/avaliar' });
   });
+  const cancelado = Object.assign({}, ch, { canceladoPeloSolicitante: true, canceladoPor: ch.solicitanteNome,
+                                             motivo: 'Cancelado pelo solicitante: abri errado' });
+  enviarEmail_({ tipo: 'CANCELADO', para: [eu], cc: [], chamado: cancelado,
+                 linkChamado: 'https://facilities.faoliva.com.br/#/chamado/teste' });
 }

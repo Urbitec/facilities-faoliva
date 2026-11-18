@@ -30,7 +30,7 @@ def _nome(db: Session, email: str | None) -> str:
     return u.nome if u and u.nome else email
 
 
-def montar(db: Session, ch: Chamado, tipo: str) -> dict | None:
+def montar(db: Session, ch: Chamado, tipo: str, cc_extra: list[str] | None = None) -> dict | None:
     """Monta o envio. Devolve None se não houver destinatário."""
     s = get_settings()
     if tipo == "RESPONSAVEL":
@@ -40,6 +40,9 @@ def montar(db: Session, ch: Chamado, tipo: str) -> dict | None:
     if not para:
         return None
     cc = fluxo.emails_copia(db, ch, para) if tipo in TIPOS_COM_COPIA else []
+    for e in cc_extra or []:                 # ex.: quem estava com o chamado quando o solicitante cancelou
+        if e not in para and e not in cc:
+            cc.append(e)
 
     sol = db.query(Usuario).filter(Usuario.email == ch.solicitante_email.lower()).first()
     base = s.BASE_URL.rstrip("/")
@@ -66,6 +69,8 @@ def montar(db: Session, ch: Chamado, tipo: str) -> dict | None:
             "obsExecucao": ch.obs_execucao or "",
             "concluidoPor": _nome(db, ch.concluido_por),
             "canceladoPor": _nome(db, ch.cancelado_por),
+            "canceladoPeloSolicitante": bool(ch.cancelado_por)
+                                        and ch.cancelado_por.lower() == ch.solicitante_email.lower(),
             "motivo": ch.motivo_cancelamento or "",
             "fechamento": _fmt(ch.data_fechamento),
         },
@@ -102,8 +107,8 @@ def enviar(payload: dict) -> None:
         db.close()
 
 
-def disparar(db: Session, ch: Chamado, tipos: list[str], background) -> None:
+def disparar(db: Session, ch: Chamado, tipos: list[str], background, cc_extra: list[str] | None = None) -> None:
     for tipo in tipos:
-        payload = montar(db, ch, tipo)
+        payload = montar(db, ch, tipo, cc_extra)
         if payload:
             background.add_task(enviar, payload)
