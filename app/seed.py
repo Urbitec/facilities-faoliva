@@ -6,6 +6,7 @@ from .models import Categoria, Config, Subcategoria
 
 SST = "sst@faoliva.com.br"
 SUP = "suprimentos@faoliva.com.br"
+MANUTENCAO = "manutencao.interna@faoliva.com.br"
 
 CATEGORIAS = [
     # nome, exemplos, sst, gestor, gerencia, manutencao, equipe_exec, copia, email_aprov, email_exec, ordem
@@ -14,11 +15,12 @@ CATEGORIAS = [
     ("Serviços de Escritório", "Persianas, cadeiras, mesas e mobílias",
      False, True, False, False, "Suprimentos", "", "", f"{SST}, {SUP}", 3),
     ("Manutenção Predial", "Elétrica, hidráulica, edificações, divisórias",
-     False, True, False, True, "Manutencao", "", "",
-     "assistenciatecnica@faoliva.com.br, guilherme.lotierzo@faoliva.com.br", 4),
+     False, True, False, True, "Manutencao", "", "", MANUTENCAO, 4),
     ("Ar condicionado", "PMOC, preventiva, preditiva, limpeza e avaliação do ar",
      False, True, False, False, "SST", SST, "", f"{SST}, {SUP}", 5),
     ("Limpeza e Organização", "", False, False, False, False, "SST", "", "", SST, 6),
+    ("Outros / Sugestões", "Pedidos que não se encaixam nas outras categorias, sugestões de melhoria",
+     False, False, False, False, "SST", "", "", SST, 7),
 ]
 
 SUBCATEGORIAS = [
@@ -50,6 +52,7 @@ DESCRICOES = {
     "Manutenção Predial": "Reparos e novas instalações no prédio.",
     "Ar condicionado": "Limpeza, manutenção ou compra de ar condicionado.",
     "Limpeza e Organização": "Limpeza ou organização de um ambiente.",
+    "Outros / Sugestões": "Pedidos que não se encaixam nas outras categorias, ou sugestões de melhoria.",
 }
 
 CONFIGS = {

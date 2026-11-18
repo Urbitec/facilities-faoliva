@@ -8,3 +8,6 @@ uploads/
 backups/
 teste_local.db
 uploads_teste/
+*.bak
+*.bak-*
+*.log

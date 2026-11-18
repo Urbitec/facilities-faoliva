@@ -315,7 +315,7 @@ function testeEnvio() {
   };
   ['ABERTO', 'RESPONSAVEL', 'CONCLUIDO', 'CANCELADO'].forEach(function (t) {
     enviarEmail_({ tipo: t, para: [eu], cc: [], chamado: ch,
-                   linkChamado: 'https://chamados.faoliva.com.br/#/chamado/teste',
-                   linkAvaliar: 'https://chamados.faoliva.com.br/#/chamado/teste/avaliar' });
+                   linkChamado: 'https://facilities.faoliva.com.br/#/chamado/teste',
+                   linkAvaliar: 'https://facilities.faoliva.com.br/#/chamado/teste/avaliar' });
   });
 }

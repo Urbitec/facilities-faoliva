@@ -134,13 +134,16 @@ def _bool(v) -> bool | None:
 
 
 @router.post("/importar-usuarios")
-async def importar_usuarios(arquivo: UploadFile = File(...), _: Usuario = Depends(gestor),
+async def importar_usuarios(arquivo: UploadFile = File(...), eu: Usuario = Depends(gestor),
                             db: Session = Depends(get_db)):
     """Importa o CSV da aba Usuarios do AppSheet (Arquivo > Fazer download > CSV).
     Colunas usadas: Email, Nome, Setor, Gestor_Email, Gerente_Email, Equipes, Admin, Ativo."""
     bruto = await arquivo.read()
     texto = bruto.decode("utf-8-sig", errors="replace")
-    sep = ";" if texto.splitlines()[0].count(";") > texto.splitlines()[0].count(",") else ","
+    if not texto.strip():
+        raise HTTPException(400, "Arquivo vazio.")
+    primeira = texto.splitlines()[0]
+    sep = ";" if primeira.count(";") > primeira.count(",") else ","
     leitor = csv.DictReader(io.StringIO(texto), delimiter=sep)
     novos = atualizados = 0
     for linha in leitor:
@@ -165,7 +168,7 @@ async def importar_usuarios(arquivo: UploadFile = File(...), _: Usuario = Depend
             u.gerente_email = _email(linha["Gerente_Email"])
         if linha.get("Equipes"):
             u.equipes = _equipes(linha["Equipes"].replace(";", ",").split(","))
-        if _bool(linha.get("Admin")) is not None:
+        if eu.admin and _bool(linha.get("Admin")) is not None:   # só Admin define quem é Admin
             u.admin = _bool(linha.get("Admin"))
         if _bool(linha.get("Ativo")) is not None:
             u.ativo = _bool(linha.get("Ativo"))

@@ -14,7 +14,9 @@ ATRIBUTOS = ["sAMAccountName", "mail", "displayName", "department"]
 
 
 class ErroLogin(Exception):
-    pass
+    def __init__(self, msg: str, conta_tentativa: bool = True):
+        super().__init__(msg)
+        self.conta_tentativa = conta_tentativa   # False quando a culpa é do AD fora do ar, não da senha
 
 
 @dataclass
@@ -66,13 +68,13 @@ def autenticar(usuario: str, senha: str) -> PessoaAD:
     except LDAPBindError:
         raise ErroLogin("Usuário ou senha inválidos.")
     except LDAPException as exc:
-        raise ErroLogin(f"Não foi possível falar com o AD ({exc.__class__.__name__}).")
+        raise ErroLogin(f"Não foi possível falar com o AD ({exc.__class__.__name__}).", conta_tentativa=False)
     try:
         try:
             conn.search(s.LDAP_BASE_DN, _filtro(f"(sAMAccountName={escape_filter_chars(login)})"),
                         SUBTREE, attributes=ATRIBUTOS)
         except LDAPException as exc:
-            raise ErroLogin(f"Erro ao consultar o AD ({exc.__class__.__name__}).")
+            raise ErroLogin(f"Erro ao consultar o AD ({exc.__class__.__name__}).", conta_tentativa=False)
         if not conn.entries:
             raise ErroLogin("Seu usuário não tem acesso a este sistema. Procure o TI.")
         pessoa = _pessoa(conn.entries[0])

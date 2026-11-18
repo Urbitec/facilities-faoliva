@@ -8,7 +8,7 @@ ar condicionado, limpeza). Substitui o app do AppSheet + planilha.
 - **Login:** usuário e senha da rede (AD `grupo.local`). Ninguém tem senha guardada no sistema.
 - **E-mails:** Apps Script publicado como web app (`apps_script/Chamados_Email_Sistema.gs`), mesmo layout FA Oliva.
 - **Produção:** FAO1APP01, `/opt/chamados-api`, porta **8040**, serviço `chamados.service`,
-  domínio `chamados.faoliva.com.br` pelo Nginx Proxy Manager.
+  domínio `facilities.faoliva.com.br` pelo Nginx Proxy Manager.
 
 ## Fluxo
 
@@ -87,7 +87,7 @@ journalctl -u chamados -f                    # logs
 ```
 
 ### 6. Nginx Proxy Manager
-Proxy Host `chamados.faoliva.com.br` → `http://10.15.1.27:8040`, SSL Let's Encrypt, Force SSL.
+Proxy Host `facilities.faoliva.com.br` → `http://10.15.1.27:8040`, SSL Let's Encrypt, Force SSL.
 Se a foto der erro de tamanho, em **Advanced** coloque `client_max_body_size 10m;`
 (o app já reduz a foto no celular antes de enviar, normalmente fica abaixo de 1 MB).
 
@@ -115,8 +115,12 @@ Falhas de envio aparecem em **Administração → Log de e-mails**, com botão d
   ```
 
 ### 9. Backup
+A senha do banco fica num arquivo só do `master` (não aparece no `crontab` nem no `ps`):
+```bash
+printf '[mysqldump]\nuser=chamados_app\npassword=SENHA_DO_BANCO\n' > ~/.my.cnf && chmod 600 ~/.my.cnf
 ```
-30 23 * * * mysqldump -u chamados_app -pSENHA chamados | gzip > /opt/chamados-api/backups/chamados_$(date +\%F).sql.gz
+```
+30 23 * * * mysqldump chamados | gzip > /opt/chamados-api/backups/chamados_$(date +\%F).sql.gz
 ```
 (e copie a pasta `uploads/` junto, é onde ficam as fotos).
 

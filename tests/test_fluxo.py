@@ -39,8 +39,7 @@ def test_manutencao_predial_conserto_completo(como):
     c = como("gestor@faoliva.com.br")
     assert "aprovar" in c.get(f"/api/chamados/{cid}").json()["acoes"]
     assert agir(c, cid, "aprovar").json()["status"] == "Aguardando Manutenção"   # conserto: sem gerência
-    assert ultimo("RESPONSAVEL")["para"] == ["assistenciatecnica@faoliva.com.br",
-                                             "guilherme.lotierzo@faoliva.com.br"]
+    assert ultimo("RESPONSAVEL")["para"] == ["manutencao.interna@faoliva.com.br"]
 
     c = como("geriel@faoliva.com.br")
     assert c.get(f"/api/chamados/{cid}").json()["acoes"] == ["aceitar", "recusar"]   # sem "reprovar"

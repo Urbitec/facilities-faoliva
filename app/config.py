@@ -13,10 +13,11 @@ class Settings(BaseSettings):
     # Sessão
     SECRET_KEY: str = "troque-esta-chave"
     SESSION_HORAS: int = 12
+    SESSION_INATIVO_MIN: int = 30   # desloga quem ficar parado
     COOKIE_SECURE: bool = True          # True quando estiver atrás do HTTPS do NPM
 
     # Endereço público (usado nos links dos e-mails)
-    BASE_URL: str = "https://chamados.faoliva.com.br"
+    BASE_URL: str = "https://facilities.faoliva.com.br"
 
     # Login
     AUTH_MODE: str = "ldap"             # ldap | dev (dev = sem senha, SÓ para teste local)

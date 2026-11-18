@@ -166,6 +166,18 @@ def foto(cid: str, u: Usuario = Depends(usuario_atual), db: Session = Depends(ge
 
 # ------------------------------------------------------------------ abertura
 
+def _tipo_imagem(dados: bytes) -> str | None:
+    if dados[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if dados[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if dados[:6] in (b"GIF87a", b"GIF89a"):
+        return ".gif"
+    if dados[:4] == b"RIFF" and dados[8:12] == b"WEBP":
+        return ".webp"
+    return None
+
+
 def _protocolo(db: Session, quando: datetime) -> str:
     base = "CH-" + quando.strftime("%y%m%d-%H%M%S")
     prot, n = base, 2
@@ -205,12 +217,13 @@ async def abrir(background: BackgroundTasks,
 
     nome_foto = None
     if foto is not None and foto.filename:
-        if not (foto.content_type or "").startswith("image/"):
-            raise HTTPException(400, "A foto precisa ser uma imagem.")
-        conteudo = await foto.read()
-        if len(conteudo) > s.FOTO_MAX_MB * 1024 * 1024:
+        limite = s.FOTO_MAX_MB * 1024 * 1024
+        conteudo = await foto.read(limite + 1)
+        if len(conteudo) > limite:
             raise HTTPException(400, f"Foto maior que {s.FOTO_MAX_MB} MB.")
-        ext = {"image/png": ".png", "image/webp": ".webp", "image/gif": ".gif"}.get(foto.content_type, ".jpg")
+        ext = _tipo_imagem(conteudo)     # pelo conteúdo do arquivo, não pelo que o navegador diz
+        if not ext:
+            raise HTTPException(400, "A foto precisa ser uma imagem (JPG, PNG, WEBP ou GIF).")
         nome_foto = uuid.uuid4().hex + ext
         pasta = Path(s.UPLOAD_DIR)
         pasta.mkdir(parents=True, exist_ok=True)
