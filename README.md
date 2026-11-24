@@ -1,4 +1,4 @@
-# Chamados Facilities | FA Oliva
+# Chamados Facilities | F A Oliva
 
 Sistema de chamados de facilities (apoio de pé/monitor, serviços de escritório, manutenção predial,
 ar condicionado, limpeza). Substitui o app do AppSheet + planilha.
@@ -6,7 +6,7 @@ ar condicionado, limpeza). Substitui o app do AppSheet + planilha.
 - **Backend:** FastAPI + SQLAlchemy + MariaDB
 - **Frontend:** `frontend/index.html` (arquivo único, lido a cada acesso: trocar o arquivo não exige restart)
 - **Login:** usuário e senha da rede (AD `grupo.local`). Ninguém tem senha guardada no sistema.
-- **E-mails:** Apps Script publicado como web app (`apps_script/Chamados_Email_Sistema.gs`), mesmo layout FA Oliva.
+- **E-mails:** Apps Script publicado como web app (`apps_script/Chamados_Email_Sistema.gs`), mesmo layout F A Oliva.
 - **Produção:** FAO1APP01, `/opt/chamados-api`, porta **8040**, serviço `chamados.service`,
   domínio `facilities.faoliva.com.br` pelo Nginx Proxy Manager.
 
@@ -23,10 +23,10 @@ Cada categoria liga só as etapas que precisa (Admin → Categorias). A Gerênci
 |---|---|---|
 | Apoio de pé | SST | SST |
 | Apoio de monitor | SST | TI |
-| Serviços de Escritório | Gestor (+ Gerência se Aquisição) | Suprimentos |
-| Manutenção Predial | Gestor (+ Gerência se Nova instalação) → Manutenção aceita/recusa | Manutenção, ou SST com terceiro se recusar |
-| Ar condicionado | Gestor (+ Gerência se Aquisição) | SST (cópia sempre p/ sst@) |
-| Limpeza e Organização | — | SST |
+| Serviços de escritório | Gestor (+ Gerência se Aquisição) | Suprimentos |
+| Manutenção predial | Gestor (+ Gerência se Nova instalação) → Manutenção aceita/recusa | Manutenção, ou SST com terceiro se recusar |
+| Ar-condicionado | Gestor (+ Gerência se Aquisição) | SST (cópia sempre p/ sst@) |
+| Limpeza e organização | — | SST |
 
 - **Reprovar** (qualquer aprovador, motivo obrigatório) → Cancelado, solicitante recebe o motivo.
 - **Manutenção** só aceita ou recusa. Recusou → Em execução com o SST (contrata terceiro por fora) e conclui.

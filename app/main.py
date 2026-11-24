@@ -1,4 +1,4 @@
-"""Chamados Facilities | FA Oliva — API + frontend (HTML único)."""
+"""Chamados Facilities | F A Oliva — API + frontend (HTML único)."""
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -48,7 +48,7 @@ async def lifespan(_app: FastAPI):
 
 
 _dev = get_settings().AUTH_MODE == "dev"
-app = FastAPI(title="Chamados Facilities | FA Oliva", lifespan=lifespan, redoc_url=None,
+app = FastAPI(title="Chamados Facilities | F A Oliva", lifespan=lifespan, redoc_url=None,
               docs_url="/api/docs" if _dev else None, openapi_url="/openapi.json" if _dev else None)
 
 

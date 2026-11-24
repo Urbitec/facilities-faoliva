@@ -321,7 +321,7 @@ function testeEnvio() {
   const eu = Session.getActiveUser().getEmail();
   const ch = {
     id: 'teste', protocolo: 'CH-TESTE', abertura: '11/11/2026 08:00', solicitanteNome: 'Fulano', solicitanteSetor: 'TI',
-    categoria: 'Manutenção Predial', subcategoria: 'Manutenção Edificações', local: 'Corredor', descricao: 'Piso solto',
+    categoria: 'Manutenção predial', subcategoria: 'Manutenção Edificações', local: 'Corredor', descricao: 'Piso solto',
     quantidade: '2', status: 'Aguardando Gestor', terceiro: false, obsExecucao: 'Feito', concluidoPor: 'Geriel',
     canceladoPor: 'Gestor', motivo: 'Teste', fechamento: '11/11/2026 10:00',
   };

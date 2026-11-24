@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Chamados FA Oliva - TESTE LOCAL
+title Chamados F A Oliva - TESTE LOCAL
 cd /d "%~dp0"
 
 echo ==========================================================
-echo   Chamados FA Oliva - modo de TESTE (sem AD, sem MariaDB)
+echo   Chamados F A Oliva - modo de TESTE (sem AD, sem MariaDB)
 echo ==========================================================
 
 where py >nul 2>nul && (set PY=py) || (set PY=python)

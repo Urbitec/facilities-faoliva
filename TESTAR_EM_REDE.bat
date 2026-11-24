@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Chamados FA Oliva - TESTE NA REDE
+title Chamados F A Oliva - TESTE NA REDE
 cd /d "%~dp0"
 
 echo ==========================================================
-echo   Chamados FA Oliva - TESTE NA REDE (outros PCs acessam o seu)
+echo   Chamados F A Oliva - TESTE NA REDE (outros PCs acessam o seu)
 echo ==========================================================
 
 where py >nul 2>nul && (set PY=py) || (set PY=python)

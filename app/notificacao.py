@@ -1,7 +1,7 @@
 """Envio dos e-mails pelo Apps Script (publicado como web app).
 
 O sistema monta todos os dados do chamado e manda em JSON; o script só desenha
-o e-mail no padrão FA Oliva e envia pelo Gmail. Cada envio fica registrado na
+o e-mail no padrão F A Oliva e envia pelo Gmail. Cada envio fica registrado na
 tabela `notificacoes` (Admin → E-mails) para conferir falhas e reenviar.
 """
 import logging

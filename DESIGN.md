@@ -1,9 +1,9 @@
-# DESIGN.md — Chamados Facilities | FA Oliva
+# DESIGN.md — Chamados Facilities | F A Oliva
 
 Sistema interno para qualquer funcionário pedir serviços de facilities e para aprovadores e executores tratarem
 os pedidos. Usado pelo celular por quem abre e no computador por quem trata.
 
-**Direção:** sistema corporativo sóbrio, da mesma família do SPFAO (menu escuro, vermelho FA Oliva, DM Sans),
+**Direção:** sistema corporativo sóbrio, da mesma família do SPFAO (menu escuro, vermelho F A Oliva, DM Sans),
 com a tela de abertura no formato de catálogo do GLPI, que o pessoal já conhece.
 Regra principal: **nada de enfeite**. Sem degradê, brilho, sombra colorida, rótulo em maiúsculas,
 saudação ou separador "A · B". Estrutura e cor só quando carregam informação.
@@ -35,7 +35,7 @@ Foco: borda vermelha + anel `rgba(200,16,46,.15)`. Hover só muda borda/fundo, s
 
 ## Telas
 
-- **Menu lateral:** `#0F1923`, marca "FA Oliva" com quadrado vermelho de 10px (trocar pela logo oficial quando houver o arquivo),
+- **Menu lateral:** `#0F1923`, marca "F A Oliva" com quadrado vermelho de 10px (trocar pela logo oficial quando houver o arquivo),
   item ativo com fundo `#18273A` e barra vermelha de 3px.
 - **Abrir chamado (tela inicial do usuário comum):** título, busca e grade de serviços (3/2/1 colunas).
   Card: ícone de linha vermelho 40px, nome, frase, exemplos e "Passa por …" quando não há tipos.

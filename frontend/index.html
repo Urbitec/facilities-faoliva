@@ -370,7 +370,7 @@ function iconeCategoria(nome) {
   if (n.includes("monitor")) return "monitor";
   if (n.includes("escritorio")) return "cadeira";
   if (n.includes("predial")) return "chave";
-  if (n.includes("ar condicionado")) return "ar";
+  if (/ar[- ]condicionado/.test(n)) return "ar";
   if (n.includes("limpeza")) return "limpeza";
   return "clip";
 }
@@ -458,7 +458,7 @@ function telaLogin() {
         <p>Abra, aprove e acompanhe pedidos de manutenção, escritório, limpeza e segurança do trabalho em um só lugar.</p>
         <ul class="lg-itens">
           <li>${ico('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>')}
-            <div><b>Catálogo de serviços</b><span>Manutenção predial, ar condicionado, escritório, limpeza e SST.</span></div></li>
+            <div><b>Catálogo de serviços</b><span>Manutenção predial, ar-condicionado, escritório, limpeza e SST.</span></div></li>
           <li>${ico('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>')}
             <div><b>Aprovações em etapas</b><span>SST, gestor e gerência aprovam conforme o tipo de pedido.</span></div></li>
           <li>${ico('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>')}

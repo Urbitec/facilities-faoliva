@@ -25,7 +25,7 @@ def ultimo(tipo):
 
 def test_manutencao_predial_conserto_completo(como):
     c = como("colab@faoliva.com.br")
-    r = abrir(c, "Manutenção Predial", "MP03")
+    r = abrir(c, "Manutenção predial", "MP03")
     assert r.status_code == 200, r.text
     cid = r.json()["id"]
     assert r.json()["status"] == "Aguardando Gestor"
@@ -61,7 +61,7 @@ def test_manutencao_predial_conserto_completo(como):
 
 def test_nova_instalacao_passa_pela_gerencia_e_recusa_vai_ao_sst(como):
     c = como("colab@faoliva.com.br")
-    cid = abrir(c, "Manutenção Predial", "MP05").json()["id"]
+    cid = abrir(c, "Manutenção predial", "MP05").json()["id"]
     agir(como("gestor@faoliva.com.br"), cid, "aprovar")
     assert ultimo("RESPONSAVEL")["para"] == ["gerente@faoliva.com.br"]
     assert agir(como("gerente@faoliva.com.br"), cid, "aprovar").json()["status"] == "Aguardando Manutenção"
@@ -84,26 +84,26 @@ def test_gerente_trocado_no_cadastro_vale_para_o_proximo_chamado(como):
     db.commit()
     db.close()
     c = como("colab@faoliva.com.br")
-    cid = abrir(c, "Serviços de Escritório", "SE06").json()["id"]   # aquisição → gerência
+    cid = abrir(c, "Serviços de escritório", "SE06").json()["id"]   # aquisição → gerência
     agir(como("gestor@faoliva.com.br"), cid, "aprovar")
     assert ultimo("RESPONSAVEL")["para"] == ["novo.gerente@faoliva.com.br"]
 
 
 def test_sem_gestor_bloqueia_so_categorias_que_precisam(como):
     c = como("semgestor@faoliva.com.br")
-    r = abrir(c, "Manutenção Predial", "MP01")
+    r = abrir(c, "Manutenção predial", "MP01")
     assert r.status_code == 400 and "gestor" in r.json()["detail"]
     assert abrir(c, "Apoio de pé").json()["status"] == "Aguardando SST"
 
 
 def test_subcategoria_obrigatoria_e_da_mesma_categoria(como):
     c = como("colab@faoliva.com.br")
-    assert abrir(c, "Manutenção Predial").status_code == 400
-    assert abrir(c, "Manutenção Predial", "SE01").status_code == 400
+    assert abrir(c, "Manutenção predial").status_code == 400
+    assert abrir(c, "Manutenção predial", "SE01").status_code == 400
 
 
 def test_reprovar_exige_motivo_e_cancela(como):
-    cid = abrir(como("colab@faoliva.com.br"), "Serviços de Escritório", "SE02").json()["id"]
+    cid = abrir(como("colab@faoliva.com.br"), "Serviços de escritório", "SE02").json()["id"]
     c = como("gestor@faoliva.com.br")
     assert agir(c, cid, "reprovar").status_code == 400
     assert agir(c, cid, "reprovar", "Não é prioridade").json()["status"] == "Cancelado"
@@ -114,14 +114,14 @@ def test_reprovar_exige_motivo_e_cancela(como):
 
 
 def test_servicos_escritorio_manutencao_vai_direto_para_suprimentos(como):
-    cid = abrir(como("colab@faoliva.com.br"), "Serviços de Escritório", "SE01").json()["id"]
+    cid = abrir(como("colab@faoliva.com.br"), "Serviços de escritório", "SE01").json()["id"]
     assert agir(como("gestor@faoliva.com.br"), cid, "aprovar").json()["status"] == "Em execução"
     assert ultimo("RESPONSAVEL")["para"] == ["sst@faoliva.com.br", "suprimentos@faoliva.com.br"]
     assert agir(como("supri@faoliva.com.br"), cid, "concluir").json()["status"] == "Concluído"
 
 
 def test_ar_condicionado_copia_sst(como):
-    cid = abrir(como("colab@faoliva.com.br"), "Ar condicionado", "AC01").json()["id"]
+    cid = abrir(como("colab@faoliva.com.br"), "Ar-condicionado", "AC01").json()["id"]
     env = ultimo("RESPONSAVEL")
     assert env["para"] == ["gestor@faoliva.com.br"] and env["cc"] == ["sst@faoliva.com.br"]
     assert agir(como("gestor@faoliva.com.br"), cid, "aprovar").json()["status"] == "Em execução"
@@ -131,13 +131,13 @@ def test_ar_condicionado_copia_sst(como):
 
 
 def test_ar_condicionado_aquisicao_pede_gerencia(como):
-    cid = abrir(como("colab@faoliva.com.br"), "Ar condicionado", "AC03").json()["id"]
+    cid = abrir(como("colab@faoliva.com.br"), "Ar-condicionado", "AC03").json()["id"]
     assert agir(como("gestor@faoliva.com.br"), cid, "aprovar").json()["status"] == "Aguardando Gerência"
 
 
 def test_limpeza_sem_aprovacao_e_apoio_monitor(como):
     c = como("colab@faoliva.com.br")
-    assert abrir(c, "Limpeza e Organização").json()["status"] == "Em execução"
+    assert abrir(c, "Limpeza e organização").json()["status"] == "Em execução"
     cid = abrir(c, "Apoio de monitor").json()["id"]
     assert ultimo("RESPONSAVEL")["para"] == ["sst@faoliva.com.br"]
     assert agir(como("ana.sst@faoliva.com.br"), cid, "aprovar").json()["status"] == "Em execução"
@@ -147,7 +147,7 @@ def test_limpeza_sem_aprovacao_e_apoio_monitor(como):
 
 def test_solicitante_cancela_antes_da_execucao(como):
     c = como("colab@faoliva.com.br")
-    cid = abrir(c, "Manutenção Predial", "MP02").json()["id"]
+    cid = abrir(c, "Manutenção predial", "MP02").json()["id"]
     assert agir(c, cid, "cancelar", "Abri errado").json()["status"] == "Cancelado"
     env = ultimo("CANCELADO")
     assert env["para"] == ["colab@faoliva.com.br"]
@@ -157,7 +157,7 @@ def test_solicitante_cancela_antes_da_execucao(como):
 
 
 def test_visibilidade_e_listas(como):
-    cid = abrir(como("colab@faoliva.com.br"), "Manutenção Predial", "MP03").json()["id"]
+    cid = abrir(como("colab@faoliva.com.br"), "Manutenção predial", "MP03").json()["id"]
     c = como("gerente@faoliva.com.br")      # ainda não é a vez dele, mas é o gerente do chamado
     assert c.get(f"/api/chamados/{cid}").status_code == 200
     c = como("semgestor@faoliva.com.br")
@@ -174,13 +174,13 @@ def test_visibilidade_e_listas(como):
 
 def test_foto(como):
     c = como("colab@faoliva.com.br")
-    r = c.post("/api/chamados", data={"categoria_id": cat_id(c, "Limpeza e Organização"),
+    r = c.post("/api/chamados", data={"categoria_id": cat_id(c, "Limpeza e organização"),
                                       "local": "Copa", "descricao": "Sujeira"},
                files={"foto": ("f.jpg", b"\xff\xd8\xff\xe0fakejpeg", "image/jpeg")})
     cid = r.json()["id"]
     d = c.get(f"/api/chamados/{cid}").json()
     assert c.get(d["foto"]).content.startswith(b"\xff\xd8")
-    r = c.post("/api/chamados", data={"categoria_id": cat_id(c, "Limpeza e Organização"),
+    r = c.post("/api/chamados", data={"categoria_id": cat_id(c, "Limpeza e organização"),
                                       "local": "Copa", "descricao": "x"},
                files={"foto": ("f.txt", b"oi", "text/plain")})
     assert r.status_code == 400
@@ -189,7 +189,7 @@ def test_foto(como):
 def test_email_copia_geral(como):
     c = como("admin@faoliva.com.br")
     assert c.put("/api/admin/config", json={"EMAIL_COPIA": "Chefe@faoliva.com.br; x"}).status_code == 200
-    abrir(como("colab@faoliva.com.br"), "Manutenção Predial", "MP03")
+    abrir(como("colab@faoliva.com.br"), "Manutenção predial", "MP03")
     assert ultimo("RESPONSAVEL")["cc"] == ["chefe@faoliva.com.br"]
     assert ultimo("ABERTO")["cc"] == []
 

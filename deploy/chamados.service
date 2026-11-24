@@ -1,5 +1,5 @@
 [Unit]
-Description=Chamados Facilities FA Oliva (FastAPI)
+Description=Chamados Facilities F A Oliva (FastAPI)
 After=network.target mariadb.service
 
 [Service]

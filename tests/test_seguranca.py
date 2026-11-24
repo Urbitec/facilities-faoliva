@@ -84,7 +84,7 @@ def test_conferir_config(monkeypatch, modo, chave, banco, ok):
 
 def test_foto_precisa_ser_imagem_de_verdade(como):
     c = como("colab@faoliva.com.br")
-    cat = next(x["id"] for x in c.get("/api/categorias").json()["categorias"] if x["nome"] == "Limpeza e Organização")
+    cat = next(x["id"] for x in c.get("/api/categorias").json()["categorias"] if x["nome"] == "Limpeza e organização")
     falsa = c.post("/api/chamados", data={"categoria_id": cat, "local": "Copa", "descricao": "x"},
                    files={"foto": ("f.jpg", b"<html><script>alert(1)</script>", "image/jpeg")})
     assert falsa.status_code == 400
