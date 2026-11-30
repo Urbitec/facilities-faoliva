@@ -62,7 +62,8 @@ function enviarEmail_(d) {
   const cc = normalizarEmails_(d.cc).filter(function (e) { return para.indexOf(e) === -1; });
 
   const ch = d.chamado || {};
-  const email = montarEmail_(tipo, ch, d.linkChamado || '', d.linkAvaliar || '');
+  const foto = getFotoBlob_(d.foto);
+  const email = montarEmail_(tipo, ch, d.linkChamado || '', d.linkAvaliar || '', !!foto);
   const logo = getLogoBlob_();
 
   const opcoes = {
@@ -73,7 +74,10 @@ function enviarEmail_(d) {
     name: CONFIG_EMAIL.remetente,
   };
   if (cc.length) opcoes.cc = cc.join(',');
-  if (logo) opcoes.inlineImages = { logoFaOliva: logo };
+  const imagens = {};
+  if (logo) imagens.logoFaOliva = logo;
+  if (foto) imagens.fotoChamado = foto;
+  if (Object.keys(imagens).length) opcoes.inlineImages = imagens;
   if (CONFIG_EMAIL.replyTo) opcoes.replyTo = CONFIG_EMAIL.replyTo;
 
   MailApp.sendEmail(opcoes);
@@ -82,7 +86,7 @@ function enviarEmail_(d) {
 
 /* ============================ Conteúdo ============================ */
 
-function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
+function montarEmail_(tipo, ch, linkChamado, linkAvaliar, temFoto) {
   const categoriaTxt = ch.subcategoria ? ch.categoria + ' › ' + ch.subcategoria : ch.categoria;
   const dados = [
     ['Protocolo',   ch.protocolo],
@@ -93,6 +97,7 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
     ['Local',       ch.local],
     ['Descrição',   ch.descricao],
   ];
+  const tabela = tabelaDados_(dados) + (temFoto ? fotoBloco_() : '');
 
   switch (tipo) {
     case 'ABERTO':
@@ -103,7 +108,7 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
           paragrafo_('Olá, <b>' + esc_(ch.solicitanteNome) + '</b>.') +
           paragrafo_('Recebemos o seu chamado. Status atual: <b>' + esc_(ch.status) + '</b>. ' +
                      'Você será avisado por e-mail quando ele for concluído.') +
-          tabelaDados_(dados) +
+          tabela +
           botoes_([['Acompanhar chamado', linkChamado]]),
       };
 
@@ -136,7 +141,7 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
       }
       return {
         assunto: prefixo + 'Chamado ' + ch.protocolo + ' – ' + ch.categoria,
-        conteudo: titulo_(titulo) + paragrafo_(intro) + tabelaDados_(dados) + botoes_([[botao, linkChamado]]),
+        conteudo: titulo_(titulo) + paragrafo_(intro) + tabela + botoes_([[botao, linkChamado]]),
       };
     }
 
@@ -150,7 +155,7 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
                      (ch.concluidoPor ? ' por <b>' + esc_(ch.concluidoPor) + '</b>' : '') +
                      (ch.fechamento ? ' em ' + esc_(ch.fechamento) : '') + '.') +
           (ch.obsExecucao ? destaque_('Observação da execução', ch.obsExecucao, '#E8F5E9', '#2E7D32') : '') +
-          tabelaDados_(dados) +
+          tabela +
           paragrafo_('Se quiser, avalie o atendimento. É opcional e leva menos de um minuto.') +
           botoes_([['Avaliar atendimento', linkAvaliar], ['Ver chamado', linkChamado]]),
       };
@@ -164,7 +169,7 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
             paragrafo_('O chamado abaixo foi cancelado pelo solicitante, <b>' + esc_(ch.solicitanteNome) +
                        '</b>. Não é necessária nenhuma ação.') +
             destaque_('Motivo', ch.motivo || 'Cancelado pelo solicitante', '#FDECEF', CONFIG_EMAIL.corDestaque) +
-            tabelaDados_(dados) +
+            tabela +
             botoes_([['Ver chamado', linkChamado]]),
         };
       }
@@ -177,7 +182,7 @@ function montarEmail_(tipo, ch, linkChamado, linkAvaliar) {
                      (ch.canceladoPor ? ' por <b>' + esc_(ch.canceladoPor) + '</b>' : '') +
                      '. Se necessário, abra um novo chamado com os ajustes indicados.') +
           destaque_('Motivo', ch.motivo || '(não informado)', '#FDECEF', CONFIG_EMAIL.corDestaque) +
-          tabelaDados_(dados) +
+          tabela +
           botoes_([['Ver chamado', linkChamado]]),
       };
 
@@ -230,6 +235,15 @@ function tabelaDados_(linhas) {
     + '</table>';
 }
 
+function fotoBloco_() {
+  return ''
+    + '<div style="margin:0 0 20px;">'
+    +   '<div style="font-size:12px;color:#666666;margin-bottom:6px;">Foto anexada ao chamado</div>'
+    +   '<img src="cid:fotoChamado" alt="Foto do chamado" '
+    +     'style="display:block;width:380px;max-width:100%;height:auto;border:1px solid #e0e0e0;border-radius:6px;">'
+    + '</div>';
+}
+
 function destaque_(rotulo, texto, fundo, cor) {
   return ''
     + '<div style="background:' + fundo + ';border-left:4px solid ' + cor + ';padding:10px 14px;margin:16px 0;">'
@@ -272,6 +286,19 @@ function getLogoBlob_() {
     console.warn('Falha ao carregar logo: ' + err);
   }
   return _logoCache;
+}
+
+/** Foto enviada pelo sistema em base64 ({nome, mime, b64}). null se não veio ou se for inválida. */
+function getFotoBlob_(foto) {
+  if (!foto || !foto.b64) return null;
+  try {
+    const mime = String(foto.mime || 'image/jpeg');
+    if (mime.indexOf('image/') !== 0) return null;
+    return Utilities.newBlob(Utilities.base64Decode(foto.b64), mime, foto.nome || 'fotoChamado.jpg');
+  } catch (err) {
+    console.warn('Foto inválida no payload: ' + err);
+    return null;   // o e-mail sai sem foto, mas sai
+  }
 }
 
 function extrairIdDrive_(valor) {
